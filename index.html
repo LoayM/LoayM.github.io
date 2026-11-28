@@ -138,10 +138,10 @@
     .btn.primary:hover{color:#fff}
     .email{font:400 13px "JetBrains Mono",monospace;color:var(--ink3);margin-top:16px;display:block}
 
-    .portrait-wrap{position:relative;justify-self:center;width:min(360px,100%);aspect-ratio:1/1.08;perspective:1000px}
+    .portrait-wrap{position:relative;justify-self:center;width:min(340px,100%);aspect-ratio:4/5;perspective:1000px}
     .portrait{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
-    .portrait .frame{position:absolute;inset:0;border-radius:34% 66% 58% 42% / 42% 38% 62% 58%;overflow:hidden;box-shadow:var(--shadow);
-      border:5px solid var(--glass-strong);animation:morph 16s ease-in-out infinite;background:var(--bg2)}
+    .portrait .frame{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:var(--bg2);
+      box-shadow:0 40px 80px -30px rgba(30,30,80,.35),0 0 0 1px var(--line-strong)}
     .portrait .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transform:scale(1.02)}
     @keyframes morph{0%,100%{border-radius:34% 66% 58% 42% / 42% 38% 62% 58%}33%{border-radius:58% 42% 36% 64% / 56% 62% 38% 44%}66%{border-radius:44% 56% 64% 36% / 36% 50% 50% 64%}}
     .portrait .halo{position:absolute;inset:-9%;border-radius:50%;background:conic-gradient(from 0deg,#6d4cff,#00b4d8,#ff5d8f,#f2a516,#6d4cff);
@@ -369,11 +369,8 @@
 
         <div class="portrait-wrap rise" style="--d:.25s">
           <div class="portrait" id="portrait">
-            <div class="halo"></div>
+            
             <div class="frame"><img src="images/thumbs/loay.webp" alt="Portrait of Loay Mualem"></div>
-            <div class="float-card fc1"><span class="ic" style="background:linear-gradient(115deg,#ffd36b,#f2a516)">★</span><div>Oral<small>AACL-IJCNLP 2026</small></div></div>
-            <div class="float-card fc2"><span class="ic" style="background:linear-gradient(115deg,#3d5afe,#6d4cff)">N</span><div>4 NeurIPS papers<small>2022 · 2024 · 2026</small></div></div>
-            <div class="float-card fc3"><span class="ic" style="background:linear-gradient(115deg,#0fb38a,#00a6d6)">⌁</span><div>MLS Lab<small>Univ. of Stuttgart</small></div></div>
           </div>
         </div>
       </div>
@@ -876,7 +873,7 @@
       document.querySelectorAll('.pub-thumb').forEach(function(el){tilt(el,14,10)});
       var pw=document.querySelector('.portrait-wrap'),pt=document.getElementById('portrait');
       pw.addEventListener('mousemove',function(e){var r=pw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-        pt.style.transform='rotateY('+x*16+'deg) rotateX('+(-y*16)+'deg)';});
+        pt.style.transform='rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg)';});
       pw.addEventListener('mouseleave',function(){pt.style.transform=''});
     }
   })();
@@ -928,20 +925,20 @@
     function rbox(s,r){var g=new THREE.BoxGeometry(s,s,s,4,4,4),p=g.attributes.position,v=new THREE.Vector3(),h=s/2-r;
       for(var i=0;i<p.count;i++){v.fromBufferAttribute(p,i);var c=new THREE.Vector3(Math.max(-h,Math.min(h,v.x)),Math.max(-h,Math.min(h,v.y)),Math.max(-h,Math.min(h,v.z)));
         v.sub(c).normalize().multiplyScalar(r).add(c);p.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();return g;}
-    var cubeG=rbox(.4,.11);
+    var cubeG=rbox(.3,.08);
     var COLS=[0x6d4cff,0x00b4d8,0xff5d8f,0xf2a516,0x14b37d,0x3d7bff];
-    var tokens=[],NT=mobile?12:18;
+    var tokens=[],NT=mobile?9:14;
     for(var i=0;i<NT;i++){
       var m=new THREE.MeshStandardMaterial({color:0xd9dbea,roughness:.35,metalness:.05});
       var c=new THREE.Mesh(cubeG,m);
-      var ring=i%3,ang=i/NT*Math.PI*2+ring*.4,rad=3.3+ring*.5;
+      var ring=i%3,ang=i/NT*Math.PI*2+ring*.4,rad=3.0+ring*.3;
       c.userData={ang:ang,rad:rad,tilt:[.35,-.5,.15][ring],sp:(.16-ring*.035)*(ring===1?-1:1),col:new THREE.Color(COLS[i%COLS.length]),
         grey:new THREE.Color(0xd9dbea),rev:0,target:Math.random()<.4?1:0,ph:Math.random()*6.28,s:.75+Math.random()*.5};
       c.scale.setScalar(c.userData.s);hero.add(c);tokens.push(c);
     }
     /* thin orbit rings */
     var ringMat=new THREE.MeshBasicMaterial({color:0x6d4cff,transparent:true,opacity:.14});
-    [[3.3,.35],[3.8,-.5],[4.3,.15]].forEach(function(r){var t=new THREE.Mesh(new THREE.TorusGeometry(r[0],.012,6,180),ringMat);t.rotation.x=Math.PI/2+r[1];hero.add(t);});
+    [[3.0,.35],[3.3,-.5],[3.6,.15]].forEach(function(r){var t=new THREE.Mesh(new THREE.TorusGeometry(r[0],.012,6,180),ringMat);t.rotation.x=Math.PI/2+r[1];hero.add(t);});
 
     /* --- floating pastel solids that fill the page --- */
     var bgShapes=[],geos=[new THREE.TorusGeometry(1,.38,28,90),new THREE.IcosahedronGeometry(1,0),new THREE.OctahedronGeometry(1,0),
@@ -952,7 +949,7 @@
       var mat=new THREE.MeshStandardMaterial({color:PAST[j%PAST.length],roughness:.28,metalness:.08,flatShading:j%3===1,transparent:true,opacity:.92});
       var s=new THREE.Mesh(geos[j%geos.length],mat);
       var side=j%2?1:-1;
-      s.userData={x:side*(mobile?6.5:12.5+Math.random()*4),y:-8-j*(mobile?11:7.2)+Math.random()*3,z:-4-Math.random()*8,
+      s.userData={x:side*(mobile?6.5:12.5+Math.random()*4),y:-16-j*(mobile?11:7.2)+Math.random()*3,z:-4-Math.random()*8,
         rx:Math.random()*.004+.002,ry:Math.random()*.005+.002,ph:Math.random()*6.28,sc:(mobile?.6:1)*(1+Math.random()*1.2)};
       s.position.set(s.userData.x,s.userData.y,s.userData.z);s.scale.setScalar(s.userData.sc);world.add(s);bgShapes.push(s);
     }
