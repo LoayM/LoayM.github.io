@@ -161,7 +161,7 @@
     @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
     /* ============================== news ============================== */
-    .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
     .news-item{position:relative;padding:22px 22px 20px;border-radius:22px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow-s);
       backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:transform .35s,box-shadow .35s}
     .news-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
@@ -339,7 +339,6 @@
     <header class="hero">
       <div class="wrap hero-grid">
         <div>
-          <a class="pill rise" href="#news" style="--d:.05s"><b>NeurIPS 2026</b><span class="live"></span>Talk at the DiffuLM workshop · Dec 11</a>
           <h1 class="rise" style="--d:.15s">Loay<span class="l2">Mualem</span></h1>
           <p class="role rise" style="--d:.3s">Postdoctoral Researcher <span>·</span> IMPRS-IS &amp; University of Stuttgart</p>
           <div class="bio rise" style="--d:.42s">
@@ -385,10 +384,16 @@
         <h2 class="h2 reveal">What's <em>new</em></h2>
         <div class="news">
           <div class="news-item reveal" style="--d:0s;--c:linear-gradient(90deg,#6d4cff,#00b4d8)">
-            <div class="when">Dec 2026 · NeurIPS</div>
-            <div class="what">Talk at the DiffuLM workshop</div>
-            <p>Presenting <a href="#featured">AXON</a> and <a href="#featured">GoldiMask</a>: choosing which tokens a diffusion LM gets to see.</p>
+            <div class="when">Dec 2026 · Sydney</div>
+            <div class="what">Attending NeurIPS 2026</div>
+            <p>I'll be in Sydney for NeurIPS. GoldiMask is at the DiffuLM workshop. Come say hi!</p>
             <div class="big">26</div>
+          </div>
+          <div class="news-item reveal" style="--d:.05s;--c:linear-gradient(90deg,#0fb38a,#00a6d6)">
+            <div class="when">Oct 2026 · arXiv</div>
+            <div class="what">New paper with Tanja Bien</div>
+            <p>Distributional bias in physics-informed generative models, and a data-anchored fix.</p>
+            <div class="big">∂</div>
           </div>
           <div class="news-item reveal" style="--d:.07s;--c:linear-gradient(90deg,#3d5afe,#6d4cff)">
             <div class="when">2026 · NeurIPS</div>
@@ -422,7 +427,7 @@
           <div class="feat-inner tilt">
             <div class="feat-fig"><img src="images/thumbs/goldimask.webp" alt="GoldiMask overview figure" loading="lazy"></div>
             <div class="feat-body">
-              <div class="feat-top"><span class="feat-tag">GoldiMask</span><span class="vb pre">Preprint 2026</span></div>
+              <div class="feat-top"><span class="feat-tag">GoldiMask</span><span class="vb conf">DiffuLM Workshop @ NeurIPS 2026</span></div>
               <h3>Fine-Tuning Diffusion Language Models with Context Selection and Target Weighting</h3>
               <p class="blurb">Which tokens should a diffusion LM see while it learns? GoldiMask reveals the context that helps most, by maximizing a submodular objective, and weights each target by the learning it actually gained.</p>
               <p class="authors"><span class="me">Loay Mualem</span>, Lluís Pastor-Pérez, Vinh Tong, Andrei Manolache, Tanja Bien, Steffen Staab, Mathias Niepert</p>
@@ -493,7 +498,7 @@
           <article class="pub reveal" data-topic="dllm">
             <div class="pub-thumb tilt"><img src="images/thumbs/goldimask.webp" alt="" loading="lazy"></div>
             <div class="pub-body">
-              <div class="pub-top"><span class="feat-tag sm">GoldiMask</span><span class="vb pre">Preprint 2026</span></div>
+              <div class="pub-top"><span class="feat-tag sm">GoldiMask</span><span class="vb conf">DiffuLM Workshop @ NeurIPS 2026</span></div>
               <h4>Fine-Tuning Diffusion Language Models with Context Selection and Target Weighting</h4>
               <p class="authors"><span class="me">Loay Mualem</span>, Lluís Pastor-Pérez, Vinh Tong, Andrei Manolache, Tanja Bien, Steffen Staab, Mathias Niepert</p>
               <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2609.38385" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="chip" href="https://loaym.github.io/GoldiMask/" target="_blank" rel="noopener">project page<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="goldimask_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="goldimask_bib" aria-expanded="false">bibtex</button></div>
@@ -531,6 +536,21 @@
   title={SymDrift: One-Shot Generative Modeling under Symmetries},
   author={Darouich, Samir and Tong, Vinh and Pastor-Pérez, Lluís and Bien, Tanja and Mualem, Loay and Niepert, Mathias},
   journal={arXiv preprint arXiv:2605.06140},
+  year={2026}
+}</pre></div></div>
+            </div>
+          </article>
+          <article class="pub reveal" data-topic="gen">
+            <div class="pub-thumb tilt"><img src="images/thumbs/physbias.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb pre">Preprint 2026</span></div>
+              <h4>Characterizing and Mitigating Distributional Bias in Physics-Informed Generative Models</h4>
+              <p class="authors">Tanja Bien, Samir Darouich, Lluís Pastor-Pérez, Vinh Tong, <span class="me">Loay Mualem</span>, Mathias Niepert</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2610.16582" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="chip" href="https://github.com/TanjaBien/anchored_diffusion" target="_blank" rel="noopener">code<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="physbias_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="physbias_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="physbias_abs"><div><p class="abs">Physics-informed generative models augment a data-fitting objective with residual penalties that encourage physical constraints to hold in generated samples. However, improving constraint satisfaction need not improve fidelity to the data distribution. We study this conflict in residual-regularized diffusion models and identify two possible consequences. First, the same prediction error can incur different residual costs near different feasible states, preferring states with lower residual sensitivity (avoidance). Second, this preference can extend to feasible states outside the data support, where the residual also vanishes (leakage). Motivated by this analysis, we propose a data-anchored penalty that weights prediction errors by the residual Jacobian at the clean training sample and normalizes the resulting magnitude. This removes the incentive to relocate to less sensitive states without changing the model architecture or sampling procedure. Experiments on a controlled synthetic system, three PDE systems, and molecular transition-state generation with flow matching demonstrate the benefits of anchoring. Code is available at https://github.com/TanjaBien/anchored_diffusion.</p></div></div><div class="fold" id="physbias_bib"><div><pre>@article{bien2026characterizing,
+  title={Characterizing and Mitigating Distributional Bias in Physics-Informed Generative Models},
+  author={Bien, Tanja and Darouich, Samir and Pastor-Pérez, Lluís and Tong, Vinh and Mualem, Loay and Niepert, Mathias},
+  journal={arXiv preprint arXiv:2610.16582},
   year={2026}
 }</pre></div></div>
             </div>
