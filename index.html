@@ -652,6 +652,21 @@
 }</pre></div></div>
             </div>
           </article>
+          <article class="pub reveal" data-topic="other">
+            <div class="pub-thumb tilt"><img src="images/thumbs/spectra.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="feat-tag sm">SPECTRA</span><span class="vb pre">Preprint 2026</span></div>
+              <h4>SPECTRA: Subspace-Preserving Embedding Calibration, Transport, and Replay for Fully Few-Shot Class-Incremental Audio Classification</h4>
+              <p class="authors">Giries Abu Ayoub, <span class="me">Loay Mualem</span>, Simon Korman</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2608.25054" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="spectra_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="spectra_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="spectra_abs"><div><p class="abs">Fully few-shot class-incremental audio classification (FFCAC) requires recognizing new sound classes from only a handful of labeled examples per session, without forgetting previously learned classes and without any large base dataset. Existing methods typically freeze a pre-trained audio--language encoder and classify with point prototypes, but they suffer from significant performance degradation throughout the sessions due to generic feature representations. We propose SPECTRA, a framework built on a frozen encoder which adds three components. (i) a lightweight trainable adapter that calibrates the generic embeddings to the task; (ii) subspace feature replay, an exemplar-free anti-forgetting scheme that replays old classes by sampling from the low-rank subspace of their stored features; and (iii) a transductive optimal-transport refinement of prototypes at test time. Our central finding is that the subspace structure of the replay diminishes forgetting and outperforms naive Gaussian replay of equal variance. On three FFCAC benchmarks (NSynth-100, FSC-89, LS-100), SPECTRA improves average accuracy and reduces forgetting over current state-of-the-art methods, and our ablations statistically validate each component.</p></div></div><div class="fold" id="spectra_bib"><div><pre>@article{abuayoub2026spectra,
+  title={SPECTRA: Subspace-Preserving Embedding Calibration, Transport, and Replay for Fully Few-Shot Class-Incremental Audio Classification},
+  author={Ayoub, Giries Abu and Mualem, Loay and Korman, Simon},
+  journal={arXiv preprint arXiv:2608.25054},
+  year={2026}
+}</pre></div></div>
+            </div>
+          </article>
           <article class="pub reveal" data-topic="gen">
             <div class="pub-thumb tilt"><img src="images/thumbs/aria.webp" alt="" loading="lazy"></div>
             <div class="pub-body">
