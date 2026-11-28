@@ -1,817 +1,584 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Loay Mualem's Homepage — Postdoctoral Researcher at IMPRS-IS &amp; University of Stuttgart. Optimization, Machine Learning, Big Data.">
   <title>Loay Mualem</title>
+  <meta name="description" content="Loay Mualem — Postdoctoral researcher at IMPRS-IS and the University of Stuttgart (MLS Lab). Diffusion language models, submodular optimization, and machine learning.">
+  <meta property="og:title" content="Loay Mualem">
+  <meta property="og:description" content="Postdoctoral researcher at IMPRS-IS & University of Stuttgart. Diffusion language models, optimization, machine learning.">
+  <meta property="og:image" content="https://loaym.github.io/images/thumbs/loay.webp">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f7f7fc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d4cff'/%3E%3Cstop offset='1' stop-color='%2300b4d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="images/seal_icon.png">
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-154732200-1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','UA-154732200-1');</script>
+
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'UA-154732200-1');
+    (function(){var t=null;try{t=localStorage.getItem('lm-theme');}catch(e){}
+      document.documentElement.setAttribute('data-theme',t||'light');})();
   </script>
 
-  <!-- Three.js for the 3D background -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
-
   <style>
-    /* ============================= Theme ============================= */
-    :root {
-      --bg: #f4f6fb;
-      --bg-soft: #eaeef7;
-      --panel: rgba(255, 255, 255, 0.72);
-      --panel-strong: rgba(255, 255, 255, 0.92);
-      --border: rgba(15, 23, 42, 0.10);
-      --text: #1e2537;
-      --text-soft: #52607a;
-      --title: #0d1326;
-      --accent: #4f6df5;
-      --accent-2: #00b3c6;
-      --accent-soft: rgba(79, 109, 245, 0.12);
-      --shadow: 0 20px 50px rgba(30, 41, 80, 0.12);
-      --shadow-soft: 0 8px 24px rgba(30, 41, 80, 0.08);
-      --glow: rgba(79, 109, 245, 0.35);
-      --pre-bg: rgba(15, 23, 42, 0.05);
+    /* ============================== tokens ============================== */
+    :root{
+      --bg:#f7f7fc; --bg2:#eef0fa;
+      --glass:rgba(255,255,255,.66); --glass-strong:rgba(255,255,255,.88);
+      --line:rgba(30,32,70,.09); --line-strong:rgba(30,32,70,.16);
+      --ink:#151831; --ink2:#454a6b; --ink3:#7a7f9e;
+      --violet:#6d4cff; --cyan:#00a6d6; --pink:#ff5d8f; --gold:#f2a516; --green:#14b37d;
+      --grad:linear-gradient(115deg,#6d4cff 0%,#3d7bff 45%,#00b4d8 100%);
+      --grad-warm:linear-gradient(115deg,#ff5d8f 0%,#f2a516 100%);
+      --shadow:0 30px 60px -20px rgba(40,40,110,.22),0 8px 22px -12px rgba(40,40,110,.14);
+      --shadow-s:0 10px 30px -14px rgba(40,40,110,.22);
+      --aur1:rgba(124,92,255,.30); --aur2:rgba(0,180,216,.24); --aur3:rgba(255,93,143,.18); --aur4:rgba(242,165,22,.16);
+      --pre:rgba(20,24,60,.045);
+      color-scheme:light;
     }
-    html[data-theme="dark"] {
-      --bg: #0a0e1c;
-      --bg-soft: #0e1428;
-      --panel: rgba(20, 27, 50, 0.62);
-      --panel-strong: rgba(22, 30, 56, 0.88);
-      --border: rgba(148, 163, 216, 0.16);
-      --text: #ccd4ea;
-      --text-soft: #8e9ac0;
-      --title: #f1f4ff;
-      --accent: #7c94ff;
-      --accent-2: #34d8e8;
-      --accent-soft: rgba(124, 148, 255, 0.14);
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --glow: rgba(124, 148, 255, 0.45);
-      --pre-bg: rgba(0, 0, 0, 0.32);
+    html[data-theme="dark"]{
+      --bg:#090b18; --bg2:#0f1226;
+      --glass:rgba(22,26,52,.58); --glass-strong:rgba(24,28,58,.86);
+      --line:rgba(170,180,255,.12); --line-strong:rgba(170,180,255,.22);
+      --ink:#f0f2ff; --ink2:#b9bfe0; --ink3:#868cb3;
+      --violet:#9a82ff; --cyan:#3fd2f2; --pink:#ff7aa6; --gold:#ffc04d; --green:#3ee0a4;
+      --grad:linear-gradient(115deg,#9a82ff 0%,#6f9bff 45%,#3fd2f2 100%);
+      --shadow:0 30px 70px -20px rgba(0,0,0,.6),0 8px 24px -12px rgba(0,0,0,.5);
+      --shadow-s:0 12px 30px -14px rgba(0,0,0,.6);
+      --aur1:rgba(124,92,255,.22); --aur2:rgba(0,180,216,.14); --aur3:rgba(255,93,143,.10); --aur4:rgba(242,165,22,.07);
+      --pre:rgba(0,0,0,.3);
+      color-scheme:dark;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+      overflow-x:hidden;transition:background .5s,color .5s;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);margin:0}
+    a{color:var(--violet);text-decoration:none}
+    a:hover{color:var(--cyan)}
+    ::selection{background:var(--violet);color:#fff}
+    img{max-width:100%}
 
-    body {
-      margin: 0;
-      font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--text);
-      background: var(--bg);
-      transition: background 0.5s ease, color 0.5s ease;
-      overflow-x: hidden;
-    }
+    /* ============================== backdrop ============================== */
+    .aurora{position:fixed;inset:-20vmax;z-index:0;pointer-events:none;filter:blur(70px);transition:opacity .6s}
+    .aurora i{position:absolute;border-radius:50%;mix-blend-mode:normal;animation:drift 28s ease-in-out infinite alternate}
+    .aurora i:nth-child(1){width:60vmax;height:60vmax;left:5%;top:0;background:radial-gradient(circle,var(--aur1),transparent 65%)}
+    .aurora i:nth-child(2){width:55vmax;height:55vmax;right:0;top:10%;background:radial-gradient(circle,var(--aur2),transparent 65%);animation-duration:34s;animation-delay:-8s}
+    .aurora i:nth-child(3){width:50vmax;height:50vmax;left:30%;top:45%;background:radial-gradient(circle,var(--aur3),transparent 65%);animation-duration:40s;animation-delay:-16s}
+    .aurora i:nth-child(4){width:45vmax;height:45vmax;left:-5%;top:60%;background:radial-gradient(circle,var(--aur4),transparent 65%);animation-duration:31s;animation-delay:-4s}
+    @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vmax,-4vmax,0) scale(1.12)}100%{transform:translate3d(-5vmax,5vmax,0) scale(.94)}}
+    .grid-dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+      background-image:radial-gradient(var(--line-strong) 1px,transparent 1.2px);background-size:28px 28px;
+      -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%)}
+    #scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+    .content{position:relative;z-index:2}
+    #progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--grad);z-index:60;box-shadow:0 0 12px rgba(109,76,255,.5)}
 
-    h1, h2, h3, .brand { font-family: "Space Grotesk", "Inter", sans-serif; color: var(--title); }
+    /* ============================== nav ============================== */
+    nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:2px;
+      padding:7px 8px 7px 10px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--line);
+      box-shadow:var(--shadow-s);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+      white-space:nowrap;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    .brand{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;
+      font:800 13px "Plus Jakarta Sans",sans-serif;margin-right:6px;flex:0 0 auto;box-shadow:0 6px 16px -6px rgba(109,76,255,.7)}
+    nav a.nl{font-size:13.5px;font-weight:500;color:var(--ink2);padding:7px 13px;border-radius:999px;transition:.25s;position:relative}
+    nav a.nl:hover,nav a.nl.active{color:var(--ink);background:rgba(109,76,255,.10)}
+    #themeToggle{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);width:34px;height:34px;border-radius:50%;
+      display:grid;place-items:center;margin-left:4px;flex:0 0 auto;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .25s}
+    #themeToggle:hover{transform:rotate(30deg) scale(1.08);background:rgba(109,76,255,.1)}
+    #themeToggle svg{width:16px;height:16px}
+    .i-sun{display:none}
+    html[data-theme="dark"] .i-sun{display:block}
+    html[data-theme="dark"] .i-moon{display:none}
 
-    a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
-    a:hover { color: var(--accent-2); }
+    /* ============================== layout ============================== */
+    .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+    section{padding:70px 0}
+    .eyebrow{font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--violet);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+    .h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;margin-bottom:34px}
+    .h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
 
-    ::selection { background: var(--accent); color: #fff; }
+    /* ============================== hero ============================== */
+    .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--glass-strong);
+      border:1px solid var(--line);box-shadow:var(--shadow-s);font-size:13.5px;color:var(--ink);font-weight:500;margin-bottom:26px;
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s}
+    .pill:hover{transform:translateY(-2px);color:var(--ink)}
+    .pill b{font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--grad);padding:4px 9px;border-radius:999px}
+    .pill .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(20,179,125,.6);animation:ping 2s infinite}
+    @keyframes ping{0%{box-shadow:0 0 0 0 rgba(20,179,125,.55)}80%,100%{box-shadow:0 0 0 10px rgba(20,179,125,0)}}
+    .hero h1{font-size:clamp(48px,7.4vw,96px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin-bottom:22px}
+    .hero h1 .l2{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;
+      background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.1em;
+      background-size:200% 100%;animation:sheen 8s ease-in-out infinite}
+    @keyframes sheen{50%{background-position:100% 0}}
+    .hero .role{font-size:clamp(17px,1.7vw,20px);color:var(--ink);font-weight:500;margin:0 0 6px}
+    .hero .role span{color:var(--ink3)}
+    .hero .bio{max-width:620px;margin-top:18px}
+    .hero .bio p{margin:0 0 12px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+    .tags span{font-size:13px;font-weight:500;color:var(--ink2);padding:6px 12px;border-radius:10px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .tags span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:8px;background:var(--c,var(--violet));transform:translateY(-1px) rotate(45deg)}
+    .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink);
+      background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-s);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      transition:transform .25s,box-shadow .25s}
+    .btn svg{width:17px;height:17px}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 18px 36px -14px rgba(109,76,255,.45);color:var(--ink)}
+    .btn.primary{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 14px 30px -12px rgba(109,76,255,.65)}
+    .btn.primary:hover{color:#fff}
+    .email{font:400 13px "JetBrains Mono",monospace;color:var(--ink3);margin-top:16px;display:block}
 
-    /* ============================= 3D canvas ============================= */
-    #bg3d {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      display: block;
-      pointer-events: none;
-    }
-    .bg-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(ellipse at 50% 0%, transparent 40%, var(--bg) 130%);
-      opacity: 0.85;
-      transition: background 0.5s ease;
-    }
+    .portrait-wrap{position:relative;justify-self:center;width:min(360px,100%);aspect-ratio:1/1.08;perspective:1000px}
+    .portrait{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+    .portrait .frame{position:absolute;inset:0;border-radius:34% 66% 58% 42% / 42% 38% 62% 58%;overflow:hidden;box-shadow:var(--shadow);
+      border:5px solid var(--glass-strong);animation:morph 16s ease-in-out infinite;background:var(--bg2)}
+    .portrait .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transform:scale(1.02)}
+    @keyframes morph{0%,100%{border-radius:34% 66% 58% 42% / 42% 38% 62% 58%}33%{border-radius:58% 42% 36% 64% / 56% 62% 38% 44%}66%{border-radius:44% 56% 64% 36% / 36% 50% 50% 64%}}
+    .portrait .halo{position:absolute;inset:-9%;border-radius:50%;background:conic-gradient(from 0deg,#6d4cff,#00b4d8,#ff5d8f,#f2a516,#6d4cff);
+      filter:blur(38px);opacity:.42;transform:translateZ(-80px);animation:spin 18s linear infinite}
+    @keyframes spin{to{transform:translateZ(-80px) rotate(360deg)}}
+    .float-card{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--glass-strong);
+      border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:bob 6s ease-in-out infinite}
+    .float-card small{display:block;font-weight:500;color:var(--ink3);font-size:11.5px;line-height:1.2}
+    .float-card .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 12px "Plus Jakarta Sans",sans-serif;flex:0 0 auto}
+    .fc1{left:-16%;top:12%;transform:translateZ(70px);animation-delay:-1s}
+    .fc2{right:-12%;top:46%;transform:translateZ(90px);animation-delay:-3s}
+    .fc3{left:-6%;bottom:2%;transform:translateZ(60px);animation-delay:-4.5s}
+    @keyframes bob{50%{translate:0 -10px}}
+    .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--line-strong);border-radius:14px}
+    .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--violet);animation:wheel 1.8s infinite}
+    @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
-    .content { position: relative; z-index: 2; }
+    /* ============================== news ============================== */
+    .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    .news-item{position:relative;padding:22px 22px 20px;border-radius:22px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow-s);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:transform .35s,box-shadow .35s}
+    .news-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .news-item::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c,var(--grad))}
+    .news-item .when{font:500 12px "JetBrains Mono",monospace;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+    .news-item .what{font:700 17px/1.35 "Plus Jakarta Sans",sans-serif;color:var(--ink);margin:8px 0 6px;letter-spacing:-.01em}
+    .news-item p{margin:0;font-size:14.5px}
+    .news-item .big{position:absolute;right:-6px;bottom:-26px;font:800 92px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink);opacity:.045;letter-spacing:-.05em;pointer-events:none}
 
-    /* ============================= Nav ============================= */
-    nav {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: var(--panel-strong);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      white-space: nowrap;
-      max-width: calc(100vw - 20px);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    nav::-webkit-scrollbar { display: none; }
-    nav .brand {
-      font-weight: 700;
-      font-size: 15px;
-      padding: 6px 14px 6px 8px;
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    nav a.navlink {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-soft);
-      padding: 7px 13px;
-      border-radius: 999px;
-      transition: all 0.25s ease;
-    }
-    nav a.navlink:hover { color: var(--title); background: var(--accent-soft); }
-    #themeToggle {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      font-size: 15px;
-      display: grid;
-      place-items: center;
-      margin-left: 6px;
-      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), background 0.25s;
-      flex: 0 0 auto;
-    }
-    #themeToggle:hover { transform: rotate(40deg) scale(1.08); background: var(--accent-soft); }
+    /* ============================== featured ============================== */
+    .feats{display:grid;gap:26px}
+    .feat{perspective:1400px}
+    .feat-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border-radius:28px;background:var(--glass-strong);
+      border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .35s;position:relative}
+    .feat:nth-child(even) .feat-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+    .feat:nth-child(even) .feat-fig{order:2}
+    .feat-inner::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 40%);opacity:0;transition:opacity .3s}
+    html[data-theme="dark"] .feat-inner::after{background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(154,130,255,.14),transparent 40%)}
+    .feat-inner:hover::after{opacity:1}
+    .feat-fig{position:relative;background:#fff;display:flex;align-items:center;justify-content:center;padding:26px;min-height:280px;overflow:hidden}
+    .feat-fig::before{content:"";position:absolute;inset:0;opacity:.9;background:radial-gradient(circle at 20% 15%,var(--fa,rgba(109,76,255,.10)),transparent 55%),radial-gradient(circle at 85% 90%,var(--fb,rgba(0,180,216,.10)),transparent 55%)}
+    .feat-fig img{position:relative;width:100%;height:auto;border-radius:12px;transform:translateZ(40px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .feat-inner:hover .feat-fig img{transform:translateZ(40px) scale(1.035)}
+    .feat-body{padding:34px 36px 30px}
+    .feat-top,.pub-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+    .feat-tag{font:800 13px "Plus Jakarta Sans",sans-serif;letter-spacing:.02em;padding:6px 12px;border-radius:10px;color:#fff;background:var(--tg,var(--grad));box-shadow:0 8px 18px -10px var(--tgs,rgba(109,76,255,.8))}
+    .feat-tag.sm{font-size:11.5px;padding:3px 9px;border-radius:8px}
+    .feat h3{font-size:clamp(20px,2.1vw,25px);line-height:1.25;letter-spacing:-.02em;margin-bottom:12px}
+    .feat .blurb{color:var(--ink2);margin:0 0 14px;font-size:15.5px}
+    [data-accent="goldimask"]{--tg:linear-gradient(115deg,#f2a516,#ff7a45);--tgs:rgba(242,165,22,.9);--fa:rgba(242,165,22,.16);--fb:rgba(255,93,143,.10)}
+    [data-accent="axon"]{--tg:linear-gradient(115deg,#6d4cff,#a855f7);--tgs:rgba(109,76,255,.9);--fa:rgba(109,76,255,.14);--fb:rgba(242,165,22,.10)}
+    [data-accent="symdrift"]{--tg:linear-gradient(115deg,#0fb38a,#00a6d6);--tgs:rgba(0,166,214,.9);--fa:rgba(20,179,125,.14);--fb:rgba(0,166,214,.12)}
 
-    /* ============================= Layout ============================= */
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+    .vb{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink2);background:var(--glass)}
+    .vb.neurips{color:#fff;border-color:transparent;background:linear-gradient(115deg,#3d5afe,#6d4cff)}
+    .vb.conf{color:var(--violet);border-color:rgba(109,76,255,.3);background:rgba(109,76,255,.08)}
+    .vb.journal{color:var(--cyan);border-color:rgba(0,166,214,.3);background:rgba(0,166,214,.07)}
+    .vb.pre{color:var(--ink3)}
+    .vb.oral{color:#5a3a00;border-color:transparent;background:linear-gradient(115deg,#ffd36b,#f2a516);box-shadow:0 6px 16px -8px rgba(242,165,22,.9);position:relative;overflow:hidden}
+    .vb.oral i{width:6px;height:6px;border-radius:50%;background:#7a4a00}
+    .vb.oral::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:glint 3.5s ease-in-out infinite}
+    @keyframes glint{0%,60%{left:-60%}100%{left:130%}}
 
-    section { padding: 40px 0; }
+    .authors{font-size:14px;color:var(--ink3);margin:0 0 14px;line-height:1.55}
+    .authors .me{color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,rgba(109,76,255,.22) 62%)}
+    .pub-links{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{display:inline-flex;align-items:center;gap:5px;font:500 13px Inter,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line-strong);
+      border-radius:10px;padding:6px 12px;cursor:pointer;transition:.2s}
+    .chip svg{width:13px;height:13px;transition:transform .2s}
+    .chip:hover{border-color:var(--violet);color:var(--violet);background:rgba(109,76,255,.07)}
+    .chip:hover svg{transform:translate(1px,-1px)}
+    .chip[aria-expanded="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+    .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+    .fold>div{overflow:hidden}
+    .fold.open{grid-template-rows:1fr}
+    .fold .abs{font-size:14px;color:var(--ink2);border-left:3px solid var(--violet);padding:2px 0 2px 14px;margin:14px 0 2px;text-align:justify;hyphens:auto}
+    .fold pre{font:12px/1.55 "JetBrains Mono",monospace;background:var(--pre);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0 2px;
+      overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:var(--ink2)}
 
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin: 0 0 28px;
-    }
-    .section-title .num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 14px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--border), transparent);
-    }
+    /* ============================== publications ============================== */
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 30px}
+    .filters button{font:600 13px Inter,sans-serif;color:var(--ink2);background:var(--glass);border:1px solid var(--line);padding:8px 15px;border-radius:999px;cursor:pointer;transition:.25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .filters button:hover{color:var(--ink);border-color:var(--line-strong)}
+    .filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    .year-group{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;margin-bottom:12px}
+    .year{font:800 34px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.85;position:sticky;top:90px;align-self:start;padding-top:22px}
+    .year-items{display:grid;gap:14px}
+    .year-group.empty{display:none}
+    .pub{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px;border-radius:22px;background:var(--glass);border:1px solid var(--line);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .3s,box-shadow .3s,border-color .3s,opacity .3s}
+    .pub:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+    .pub.hide{display:none}
+    .pub-thumb{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+      transition:transform .2s ease-out;transform-style:preserve-3d}
+    .pub-thumb img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+    .pub-thumb .ph{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 25% 25%,rgba(109,76,255,.16),transparent 60%),radial-gradient(circle at 80% 80%,rgba(0,180,216,.16),transparent 55%)}
+    .pub-thumb .ph span{font:italic 22px "Instrument Serif",serif;color:var(--ink3)}
+    .pub h4{font-size:16.5px;line-height:1.38;letter-spacing:-.01em;margin-bottom:8px}
+    .pub .pub-top{margin-bottom:10px}
+    .pub .authors{margin-bottom:12px;font-size:13.5px}
 
-    /* ============================= Hero ============================= */
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding-top: 90px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 54px;
-      align-items: center;
-      width: 100%;
-    }
-    .portrait-scene { perspective: 900px; }
-    .portrait {
-      position: relative;
-      border-radius: 24px;
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out;
-      will-change: transform;
-    }
-    .portrait img {
-      width: 100%;
-      display: block;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-    .portrait::before {
-      content: "";
-      position: absolute;
-      inset: -14px;
-      border-radius: 30px;
-      background: conic-gradient(from 180deg, var(--accent), var(--accent-2), transparent 40%, var(--accent));
-      filter: blur(26px);
-      opacity: 0.35;
-      z-index: -1;
-      transform: translateZ(-60px);
-    }
-    .portrait .badge {
-      position: absolute;
-      bottom: -14px;
-      right: -14px;
-      transform: translateZ(50px);
-      background: var(--panel-strong);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      border-radius: 14px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--title);
-      box-shadow: var(--shadow-soft);
-    }
-    .badge .dot {
-      display: inline-block;
-      width: 8px; height: 8px;
-      margin-right: 7px;
-      border-radius: 50%;
-      background: #2dd4a7;
-      box-shadow: 0 0 10px #2dd4a7;
-      animation: pulse 2.2s infinite;
-    }
-    @keyframes pulse { 50% { opacity: 0.4; } }
+    /* ============================== experience & teaching ============================== */
+    .exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .exp-card{perspective:1000px}
+    .exp-in{height:100%;padding:28px 24px 24px;border-radius:24px;background:var(--glass-strong);border:1px solid var(--line);box-shadow:var(--shadow-s);
+      transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s;position:relative;overflow:hidden}
+    .exp-in:hover{box-shadow:var(--shadow)}
+    .exp-in .logos{height:74px;display:flex;align-items:center;gap:14px;margin-bottom:20px;transform:translateZ(40px)}
+    .exp-in .logos img{max-height:46px;max-width:46%;object-fit:contain}
+    .exp-in .logos.solo img{max-height:62px;max-width:70%}
+    html[data-theme="dark"] .exp-in .logos{background:rgba(255,255,255,.94);border-radius:14px;padding:8px 12px;width:fit-content}
+    .exp-in h3{font-size:18px;letter-spacing:-.01em;margin-bottom:4px;transform:translateZ(26px)}
+    .exp-in .r{color:var(--violet);font-weight:600;font-size:14.5px;margin:0 0 6px}
+    .exp-in .d{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink3);margin:0}
+    .exp-in .now{position:absolute;top:18px;right:18px;font:700 10.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:6px}
+    .exp-in .now::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);animation:ping 2s infinite}
 
-    .hero h1 {
-      font-size: clamp(42px, 6.5vw, 68px);
-      line-height: 1.03;
-      letter-spacing: -2px;
-      margin: 0 0 14px;
-    }
-    .hero h1 .grad {
-      background: linear-gradient(110deg, var(--accent) 10%, var(--accent-2) 90%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero .role {
-      font-size: 18px;
-      color: var(--text-soft);
-      margin: 0 0 6px;
-      font-weight: 500;
-    }
-    .hero .email {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13.5px;
-      color: var(--text-soft);
-      background: var(--accent-soft);
-      border: 1px dashed var(--border);
-      padding: 5px 12px;
-      border-radius: 8px;
-      display: inline-block;
-      margin: 10px 0 22px;
-    }
-    .hero .bio { max-width: 640px; color: var(--text); }
-    .hero .bio p { margin: 0 0 14px; }
+    .teach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .teach div{display:flex;gap:16px;align-items:baseline;padding:16px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line);transition:.3s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .teach div:hover{border-color:var(--line-strong);transform:translateX(4px)}
+    .teach .y{font:500 12px "JetBrains Mono",monospace;color:var(--violet);white-space:nowrap;min-width:92px}
+    .teach .t{color:var(--ink);font-weight:500;font-size:15px}
+    .teach-sub{font-size:15px;color:var(--ink3);font-weight:500;margin:-24px 0 26px}
 
-    .cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14.5px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--title);
-      backdrop-filter: blur(10px);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s;
-      box-shadow: var(--shadow-soft);
-    }
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 34px var(--glow); color: var(--title); }
-    .btn.primary {
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border: none;
-    }
-    .btn.primary:hover { color: #fff; }
+    /* ============================== footer ============================== */
+    footer{padding:60px 0 50px;text-align:center;font-size:13.5px;color:var(--ink3)}
+    footer .sig{font:italic 34px "Instrument Serif",serif;color:var(--ink);margin-bottom:10px}
+    footer .links{display:flex;justify-content:center;gap:18px;margin:14px 0}
 
-    .scroll-hint {
-      position: absolute;
-      left: 50%;
-      bottom: 26px;
-      transform: translateX(-50%);
-      color: var(--text-soft);
-      font-size: 22px;
-      animation: bob 2s infinite ease-in-out;
-      z-index: 2;
-    }
-    @keyframes bob { 50% { transform: translate(-50%, 8px); } }
+    /* ============================== reveal ============================== */
+    .reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+    .reveal.in{opacity:1;transform:none}
+    .hero .rise{opacity:0;transform:translateY(24px);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+    @keyframes rise{to{opacity:1;transform:none}}
 
-    /* ============================= Cards ============================= */
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow-soft);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal,.hero .rise{opacity:1;transform:none}
+      html{scroll-behavior:auto}
     }
 
-    /* Experience */
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
+    /* ============================== responsive ============================== */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr;gap:60px}
+      .portrait-wrap{width:min(300px,78vw);order:-1}
+      .hero{padding-top:110px}
+      .feat-inner,.feat:nth-child(even) .feat-inner{grid-template-columns:1fr}
+      .feat:nth-child(even) .feat-fig{order:0}
+      .exp{grid-template-columns:1fr}
+      .fc1{left:-10%}.fc2{right:-8%}
     }
-    .exp-card {
-      padding: 28px 24px;
-      text-align: center;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .exp-card:hover { border-color: var(--accent); box-shadow: 0 18px 44px var(--glow); }
-    .exp-card .logos {
-      height: 96px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      transform: translateZ(35px);
-    }
-    .exp-card .logos img {
-      max-height: 44px;
-      max-width: 82%;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
-    }
-    html[data-theme="dark"] .exp-card .logos img {
-      background: rgba(255,255,255,0.92);
-      border-radius: 10px;
-      padding: 5px 10px;
-    }
-    .exp-card h3 { margin: 0 0 6px; font-size: 17px; transform: translateZ(25px); }
-    .exp-card .role-line { color: var(--accent); font-weight: 600; font-size: 14px; margin: 0 0 4px; }
-    .exp-card .dates { color: var(--text-soft); font-size: 13px; margin: 0; }
-
-    /* Teaching */
-    .timeline { position: relative; margin: 0; padding: 6px 0 6px 26px; list-style: none; }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 6px; top: 8px; bottom: 8px;
-      width: 2px;
-      background: linear-gradient(var(--accent), var(--accent-2));
-      border-radius: 2px;
-      opacity: 0.5;
-    }
-    .timeline li { position: relative; padding: 9px 0 9px 12px; }
-    .timeline li::before {
-      content: "";
-      position: absolute;
-      left: -25.5px; top: 19px;
-      width: 11px; height: 11px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 2.5px solid var(--accent);
-      box-shadow: 0 0 12px var(--glow);
-    }
-    .timeline .years {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12.5px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 9px;
-      border-radius: 6px;
-      margin-right: 10px;
-      white-space: nowrap;
-    }
-
-    /* Publications */
-    .sub-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 13px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      margin: 44px 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .sub-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-    .sub-label:first-of-type { margin-top: 0; }
-
-    .pub {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 26px;
-      padding: 24px;
-      margin-bottom: 22px;
-      align-items: start;
-    }
-    .pub:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 48px var(--glow); }
-
-    .pub-thumb-scene { perspective: 700px; }
-    .pub-thumb {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out;
-      will-change: transform;
-      box-shadow: var(--shadow-soft);
-    }
-    .pub-thumb img, .pub-thumb object { width: 100%; display: block; }
-    .pub-thumb object { height: 230px; }
-    .pub-thumb .placeholder {
-      height: 150px;
-      display: grid;
-      place-items: center;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 600;
-      font-size: 18px;
-      color: var(--text-soft);
-      background:
-        radial-gradient(circle at 25% 25%, var(--accent-soft), transparent 60%),
-        radial-gradient(circle at 80% 75%, rgba(0,179,198,0.12), transparent 55%);
-    }
-
-    .pub h3 { margin: 0 0 8px; font-size: 18.5px; line-height: 1.4; letter-spacing: -0.2px; }
-    .pub .authors { margin: 0 0 8px; font-size: 14.5px; color: var(--text-soft); }
-    .pub .authors .me { color: var(--title); font-weight: 600; border-bottom: 2px solid var(--accent); }
-    .pub .venue {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 12px;
-      margin-bottom: 12px;
-    }
-
-    .pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
-    .chip {
-      font-size: 13px;
-      font-weight: 500;
-      font-family: "Inter", sans-serif;
-      color: var(--text);
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 13px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-    .chip[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    .fold {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.4s ease;
-    }
-    .fold > div { overflow: hidden; }
-    .fold.open { grid-template-rows: 1fr; }
-    .fold .abs {
-      font-size: 14px;
-      color: var(--text-soft);
-      text-align: justify;
-      border-left: 3px solid var(--accent);
-      padding: 2px 0 2px 14px;
-      margin: 12px 0 4px;
-    }
-    .fold pre {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      line-height: 1.55;
-      background: var(--pre-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 12px 0 4px;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: var(--text);
-    }
-
-    /* ============================= Footer ============================= */
-    footer {
-      padding: 46px 0 34px;
-      text-align: center;
-      color: var(--text-soft);
-      font-size: 13.5px;
-    }
-    footer .line {
-      width: 90px; height: 3px;
-      margin: 0 auto 20px;
-      border-radius: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
-
-    /* ============================= Reveal on scroll ============================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.22,.85,.35,1);
-    }
-    .reveal.in { opacity: 1; transform: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      html { scroll-behavior: auto; }
-      .scroll-hint { animation: none; }
-    }
-
-    /* ============================= Responsive ============================= */
-    @media (max-width: 860px) {
-      .hero { padding-top: 110px; min-height: unset; }
-      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-      .portrait-scene { max-width: 300px; margin: 0 auto; }
-      .hero h1, .hero .role { text-align: center; }
-      .hero .email { display: block; text-align: center; }
-      .cta { justify-content: center; }
-      .pub { grid-template-columns: 1fr; }
-      .pub-thumb-scene { max-width: 330px; margin: 0 auto; }
-      .section-title { font-size: 25px; }
-      nav .brand { display: none; }
+    @media (max-width:700px){
+      section{padding:50px 0}
+      .wrap{padding:0 16px}
+      nav .nl.opt{display:none}
+      .year-group{grid-template-columns:1fr;gap:6px}
+      .year{position:static;padding-top:6px;font-size:24px}
+      .pub{grid-template-columns:1fr;gap:14px;padding:14px}
+      .pub-thumb{max-width:none}
+      .teach{grid-template-columns:1fr}
+      .feat-body{padding:24px 20px 22px}
+      .feat-fig{padding:16px;min-height:0}
+      .float-card{font-size:12px;padding:8px 11px}
+      .fc1{left:-6%;top:4%}.fc2{right:-6%;top:56%}.fc3{display:none}
+      .scroll-cue{display:none}
+      .pill{font-size:12.5px;gap:8px;padding-right:12px}
+      .pill b{white-space:nowrap;font-size:10px}
     }
   </style>
 </head>
 
 <body>
-  <canvas id="bg3d"></canvas>
-  <div class="bg-vignette"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="grid-dots" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="progress"></div>
 
-  <nav>
-    <span class="brand">LM</span>
-    <a class="navlink" href="#about">About</a>
-    <a class="navlink" href="#experience">Experience</a>
-    <a class="navlink" href="#teaching">Teaching</a>
-    <a class="navlink" href="#research">Research</a>
-    <button id="themeToggle" title="Toggle theme" aria-label="Toggle color theme">◐</button>
+  <nav aria-label="Main">
+    <a class="brand" href="#top" aria-label="Top">LM</a>
+    <a class="nl" href="#news">News</a>
+    <a class="nl" href="#featured">Featured</a>
+    <a class="nl" href="#publications">Publications</a>
+    <a class="nl opt" href="#experience">Experience</a>
+    <a class="nl opt" href="#teaching">Teaching</a>
+    <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </nav>
 
-  <div class="content">
+  <div class="content" id="top">
 
-    <!-- =================== Hero / Bio =================== -->
-    <header class="hero" id="about">
+    <!-- ============================== HERO ============================== -->
+    <header class="hero">
       <div class="wrap hero-grid">
-        <div class="portrait-scene">
-          <div class="portrait" id="portrait">
-            <a href="images/loay.jpg"><img src="images/loay.jpg" alt="Loay Mualem"></a>
-            <div class="badge"><span class="dot"></span>Postdoc @ Stuttgart</div>
+        <div>
+          <a class="pill rise" href="#news" style="--d:.05s"><b>NeurIPS 2026</b><span class="live"></span>Talk at the DiffuLM workshop · Dec 11</a>
+          <h1 class="rise" style="--d:.15s">Loay<span class="l2">Mualem</span></h1>
+          <p class="role rise" style="--d:.3s">Postdoctoral Researcher <span>·</span> IMPRS-IS &amp; University of Stuttgart</p>
+          <div class="bio rise" style="--d:.42s">
+            <p>I work with Prof. Mathias Niepert at the Machine Learning and Simulation Lab (MLS Lab). I completed my Ph.D. in
+              Computer Science at the University of Haifa, under the supervision of Prof. Moran Feldman and Prof. Dan Feldman.</p>
+            <p>My research brings provable optimization to modern machine learning, to improve the quality and speed up the training of
+              real-world models. Lately, that means <b style="color:var(--ink)">diffusion language models</b>: how they are fine-tuned and how they decode.</p>
           </div>
+          <div class="tags rise" style="--d:.52s">
+            <span style="--c:#6d4cff">Diffusion language models</span>
+            <span style="--c:#f2a516">Submodular optimization</span>
+            <span style="--c:#00a6d6">Coresets &amp; data selection</span>
+            <span style="--c:#ff5d8f">Generative modeling</span>
+          </div>
+          <div class="cta rise" style="--d:.62s">
+            <a class="btn primary" href="files/Loay_CV%20(1).pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Curriculum Vitae</a>
+            <a class="btn" href="https://scholar.google.com/citations?user=kMWFvg4AAAAJ&amp;hl=en" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9z"/><path d="M5 13.2v3.6L12 21l7-4.2v-3.6L12 17z" opacity=".7"/></svg>Google Scholar</a>
+            <a class="btn" href="https://github.com/LoayM" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+            <a class="btn" href="https://il.linkedin.com/in/loay-mualem" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+          </div>
+          <span class="email rise" style="--d:.7s">loaymua [at] gmail [dot] com</span>
         </div>
 
-        <div>
-          <h1>Hi, I'm <span class="grad">Loay Mualem</span></h1>
-          <p class="role">Postdoctoral Researcher · IMPRS-IS &amp; University of Stuttgart</p>
-          <span class="email">loaymua [at] gmail [dot] com</span>
-
-          <div class="bio">
-            <p>
-              I am currently a postdoctoral researcher at IMPRS-IS and the University of Stuttgart, working with
-              Prof. Mathias Niepert at the Machine Learning and Simulation Lab (MLS Lab). I completed my Ph.D. in
-              Computer Science at the University of Haifa, under the supervision of Prof. Moran Feldman and
-              Prof. Dan Feldman.
-            </p>
-            <p>
-              My main research interests are Optimization, Machine/Deep Learning, and Big Data. I am passionate
-              about employing provable optimization techniques to enhance the quality and accelerate the training
-              of real-world Machine/Deep Learning models.
-            </p>
-          </div>
-
-          <div class="cta">
-            <a class="btn primary" href="files/Loay_CV%20(1).pdf">📄 Curriculum Vitae</a>
-            <a class="btn" href="https://scholar.google.com/citations?user=kMWFvg4AAAAJ&amp;hl=iw&amp;oi=ao">🎓 Google Scholar</a>
-            <a class="btn" href="https://il.linkedin.com/in/loay-mualem">💼 LinkedIn</a>
+        <div class="portrait-wrap rise" style="--d:.25s">
+          <div class="portrait" id="portrait">
+            <div class="halo"></div>
+            <div class="frame"><img src="images/thumbs/loay.webp" alt="Portrait of Loay Mualem"></div>
+            <div class="float-card fc1"><span class="ic" style="background:linear-gradient(115deg,#ffd36b,#f2a516)">★</span><div>Oral<small>AACL-IJCNLP 2026</small></div></div>
+            <div class="float-card fc2"><span class="ic" style="background:linear-gradient(115deg,#3d5afe,#6d4cff)">N</span><div>4 NeurIPS papers<small>2022 · 2024 · 2026</small></div></div>
+            <div class="float-card fc3"><span class="ic" style="background:linear-gradient(115deg,#0fb38a,#00a6d6)">⌁</span><div>MLS Lab<small>Univ. of Stuttgart</small></div></div>
           </div>
         </div>
       </div>
-      <div class="scroll-hint">▾</div>
+      <a class="scroll-cue" href="#news" aria-label="Scroll down"></a>
     </header>
 
-    <!-- =================== Experience =================== -->
-    <section id="experience">
+    <!-- ============================== NEWS ============================== -->
+    <section id="news">
       <div class="wrap">
-        <h2 class="section-title reveal"><span class="num">01</span>Experience</h2>
-        <div class="exp-grid">
-          <div class="card exp-card tilt reveal">
-            <div class="logos">
-              <img src="images/logo2.png" alt="IMPRS-IS">
-              <img src="images/logo1.png" alt="University of Stuttgart">
-            </div>
-            <h3>IMPRS-IS + University of Stuttgart</h3>
-            <p class="role-line">Postdoctoral Researcher</p>
-            <p class="dates">October 2025 — Present</p>
+        <div class="eyebrow reveal">News</div>
+        <h2 class="h2 reveal">What's <em>new</em></h2>
+        <div class="news">
+          <div class="news-item reveal" style="--d:0s;--c:linear-gradient(90deg,#6d4cff,#00b4d8)">
+            <div class="when">Dec 2026 · NeurIPS</div>
+            <div class="what">Talk at the DiffuLM workshop</div>
+            <p>Presenting <a href="#featured">AXON</a> and <a href="#featured">GoldiMask</a>: choosing which tokens a diffusion LM gets to see.</p>
+            <div class="big">26</div>
           </div>
-
-          <div class="card exp-card tilt reveal">
-            <div class="logos"><img src="images/dh2.png" alt="DataHeroes"></div>
-            <h3>DataHeroes</h3>
-            <p class="role-line">Lead DL + LLM Researcher</p>
-            <p class="dates">April 2023 — August 2025</p>
+          <div class="news-item reveal" style="--d:.07s;--c:linear-gradient(90deg,#3d5afe,#6d4cff)">
+            <div class="when">2026 · NeurIPS</div>
+            <div class="what">SymDrift accepted at NeurIPS 2026</div>
+            <p>One-shot generative modeling under symmetries, up to 40× cheaper than multi-step baselines.</p>
+            <div class="big">N</div>
           </div>
-
-          <div class="card exp-card tilt reveal">
-            <div class="logos"><img src="images/hu.png" alt="University of Haifa"></div>
-            <h3>University of Haifa</h3>
-            <p class="role-line">M.Sc. + Ph.D. in Computer Science</p>
-            <p class="dates">Mar 2018 — Mar 2021 · Oct 2021 — Aug 2025</p>
+          <div class="news-item reveal" style="--d:.14s;--c:linear-gradient(90deg,#ffd36b,#f2a516)">
+            <div class="when">2026 · AACL-IJCNLP</div>
+            <div class="what">AXON selected for an oral</div>
+            <p>Supportive token revealing for fast diffusion LM decoding.</p>
+            <div class="big">★</div>
+          </div>
+          <div class="news-item reveal" style="--d:.21s;--c:linear-gradient(90deg,#f2a516,#ff5d8f)">
+            <div class="when">Sep 2026 · arXiv</div>
+            <div class="what">GoldiMask is out</div>
+            <p>Paper plus an <a href="https://loaym.github.io/GoldiMask/" target="_blank" rel="noopener">interactive project page</a> that walks through one training step.</p>
+            <div class="big">G</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================== Teaching =================== -->
-    <section id="teaching">
+    <!-- ============================== FEATURED ============================== -->
+    <section id="featured">
       <div class="wrap">
-        <h2 class="section-title reveal"><span class="num">02</span>Teaching <span style="font-size:15px; font-weight:500; color:var(--text-soft);">@ University of Haifa</span></h2>
-        <ul class="timeline">
-          <li class="reveal"><span class="years">2022–2024</span> Lecturer, Introduction to Computer Science</li>
-          <li class="reveal"><span class="years">2022–2024</span> B.Sc. final projects supervisor and mentor</li>
-          <li class="reveal"><span class="years">2021–2023</span> Lecturer, Introduction to Mathematics for first-year students</li>
-          <li class="reveal"><span class="years">2017–2021</span> Head TA, Introduction to Algorithms</li>
-          <li class="reveal"><span class="years">2016–2017, 2021–2022</span> Head TA, Data Structures</li>
-          <li class="reveal"><span class="years">2018–2021</span> Head TA, Introduction to Compilers</li>
-        </ul>
+        <div class="eyebrow reveal">Featured research</div>
+        <h2 class="h2 reveal">Recent <em>highlights</em></h2>
+        <div class="feats">
+        <article class="feat reveal" style="--d:0.0s" data-accent="goldimask">
+          <div class="feat-inner tilt">
+            <div class="feat-fig"><img src="images/thumbs/goldimask.webp" alt="GoldiMask overview figure" loading="lazy"></div>
+            <div class="feat-body">
+              <div class="feat-top"><span class="feat-tag">GoldiMask</span><span class="vb pre">Preprint 2026</span></div>
+              <h3>Fine-Tuning Diffusion Language Models with Context Selection and Target Weighting</h3>
+              <p class="blurb">Which tokens should a diffusion LM see while it learns? GoldiMask reveals the context that helps most, by maximizing a submodular objective, and weights each target by the learning it actually gained.</p>
+              <p class="authors"><span class="me">Loay Mualem</span>, Lluís Pastor-Pérez, Vinh Tong, Andrei Manolache, Tanja Bien, Steffen Staab, Mathias Niepert</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2609.38385" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="chip" href="https://loaym.github.io/GoldiMask/" target="_blank" rel="noopener">project page<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="goldimask_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="goldimask_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="goldimask_abs"><div><p class="abs">Supervised fine-tuning of discrete diffusion language models masks some response tokens and trains the model to recover their original values from the visible context. The masking pattern therefore determines both the context available to the model and the tokens it learns to predict. Uniform random masking does not explicitly account for the interaction between these choices. We introduce GoldiMask, which selects tokens to reveal as context by approximately maximizing a submodular objective. This objective uses model signals to balance the benefit of revealing tokens against their value as prediction targets. GoldiMask then weights the remaining targets according to how they benefit from the selected context and their remaining learning potential. Across three backbones and three training datasets, GoldiMask achieves the highest average accuracy in most evaluated settings, demonstrating gains on both reasoning and code generation. Component ablations show that both context selection and target weighting contribute to the gains. GoldiMask also reduces decoding iterations on GSM8K and MATH-500 under confidence-threshold parallel decoding, while maintaining comparable accuracy at higher confidence thresholds.</p></div></div><div class="fold" id="goldimask_bib"><div><pre>@article{mualem2026goldimask,
+  title={Fine-Tuning Diffusion Language Models with Context Selection and Target Weighting},
+  author={Mualem, Loay and Pastor-Pérez, Lluís and Tong, Vinh and Manolache, Andrei and Bien, Tanja and Staab, Steffen and Niepert, Mathias},
+  journal={arXiv preprint arXiv:2609.38385},
+  year={2026}
+}</pre></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="feat reveal" style="--d:0.08s" data-accent="axon">
+          <div class="feat-inner tilt">
+            <div class="feat-fig"><img src="images/thumbs/axon.webp" alt="AXON overview figure" loading="lazy"></div>
+            <div class="feat-body">
+              <div class="feat-top"><span class="feat-tag">AXON</span><span class="vb conf">AACL-IJCNLP 2026</span><span class="vb oral"><i></i>Oral</span></div>
+              <h3>Supportive Token Revealing for Fast Diffusion Language Model Decoding</h3>
+              <p class="blurb">A training-free add-on for parallel decoders: when uncertain tokens are stuck, reveal the confident anchors they attend to. Fewer function evaluations, same or better accuracy.</p>
+              <p class="authors">Giries Abu Ayoub, Mario Barbara, Lluís Pastor-Pérez, Tanja Bien, Aneesh Barthakur, Alaa Maalouf, <span class="me">Loay Mualem</span></p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2606.04236" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="chip" href="https://github.com/Jerryaa98/AXON" target="_blank" rel="noopener">code<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="axon_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="axon_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="axon_abs"><div><p class="abs">Discrete diffusion language models can generate text efficiently by updating multiple masked positions in parallel, but this parallelism introduces a quality-latency trade-off. Aggressive decoding may commit mutually dependent tokens too early, while conservative decoding requires many denoising steps. Existing methods address this tension by deciding which tokens are safe to reveal using confidence or dependency criteria. However, avoiding unsafe commits does not necessarily make the remaining masked sequence easy to decode, since uncertain tokens may depend on masked tokens, creating a bottleneck for denoising steps. We propose AXON, a training-free module that can be added on top of existing parallel decoding strategies for diffusion language models. Rather than replacing the base decoder, AXON monitors the remaining uncertain masked tokens and intervenes only when their current state suggests that additional context is needed. It then shifts the criterion from which tokens are safest to reveal to which confident reveals would best support later denoising. AXON selects anchors, confident masked tokens that uncertain positions attend to, using attention, uncertainty, and confidence signals. Experiments on reasoning and code-generation benchmarks across multiple diffusion language models show that AXON improves the quality-latency trade-off of existing parallel decoders, often reducing the number of function evaluations while maintaining or improving accuracy.</p></div></div><div class="fold" id="axon_bib"><div><pre>@article{abuayoub2026axon,
+  title={Supportive Token Revealing for Fast Diffusion Language Model Decoding},
+  author={Ayoub, Giries Abu and Barbara, Mario and Pastor-Pérez, Lluís and Bien, Tanja and Barthakur, Aneesh and Maalouf, Alaa and Mualem, Loay},
+  journal={arXiv preprint arXiv:2606.04236},
+  year={2026}
+}</pre></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="feat reveal" style="--d:0.16s" data-accent="symdrift">
+          <div class="feat-inner tilt">
+            <div class="feat-fig"><img src="images/thumbs/symdrift.webp" alt="SymDrift overview figure" loading="lazy"></div>
+            <div class="feat-body">
+              <div class="feat-top"><span class="feat-tag">SymDrift</span><span class="vb neurips">NeurIPS 2026</span></div>
+              <h3>SymDrift: One-Shot Generative Modeling under Symmetries</h3>
+              <p class="blurb">Drifting models generate in a single step, but symmetries break their drift field. SymDrift makes the field itself symmetry-aware: one-step conformer and transition-state generation, up to 40× cheaper.</p>
+              <p class="authors">Samir Darouich, Vinh Tong, Lluís Pastor-Pérez, Tanja Bien, <span class="me">Loay Mualem</span>, Mathias Niepert</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2605.06140" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="symdrift_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="symdrift_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="symdrift_abs"><div><p class="abs">Generative modeling of physical systems, such as molecules, requires learning distributions that are invariant under global symmetries, such as rotations in three-dimensional space. Equivariant diffusion and flow matching models can incorporate such invariances effectively, even when trained on a non-invariant empirical distribution, but they typically rely on costly multi-step sampling. Recently, drifting models have emerged as an efficient alternative, enabling single-step generation and achieving state-of-the-art performance in generative modeling tasks. However, we show that drifting models face a symmetry-specific challenge, since an equivariant generator does not generally produce the same drifting field as the one obtained from the symmetrized target distribution. Addressing this issue would require expensive symmetrization of the empirical distribution. To avoid this cost, we propose SymDrift, a framework that makes the drifting field itself symmetry-aware. We introduce two complementary strategies: (i) a symmetrized drift in coordinate space based on optimal alignment, and (ii) a G-invariant embedding that removes symmetry ambiguity by construction. Empirically, SymDrift outperforms existing one-shot methods on standard benchmarks for conformer and transition state generation, while remaining competitive with significantly more expensive multi-step approaches. By enabling one-shot inference, SymDrift reduces computational overhead by up to 40× compared to existing baselines, making it promising for high-throughput applications such as virtual drug screening and large-scale reaction network exploration.</p></div></div><div class="fold" id="symdrift_bib"><div><pre>@article{darouich2026symdrift,
+  title={SymDrift: One-Shot Generative Modeling under Symmetries},
+  author={Darouich, Samir and Tong, Vinh and Pastor-Pérez, Lluís and Bien, Tanja and Mualem, Loay and Niepert, Mathias},
+  journal={arXiv preprint arXiv:2605.06140},
+  year={2026}
+}</pre></div></div>
+            </div>
+          </div>
+        </article>
+        </div>
       </div>
     </section>
 
-    <!-- =================== Research =================== -->
-    <section id="research">
+    <!-- ============================== PUBLICATIONS ============================== -->
+    <section id="publications">
       <div class="wrap">
-        <h2 class="section-title reveal"><span class="num">03</span>Research</h2>
-
-        <!-- ---------- Preprints ---------- -->
-        <div class="sub-label reveal">Preprints</div>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt">
-              <div class="placeholder">Preprint</div>
-            </div>
-          </div>
-          <div class="pub-body">
-            <h3>Improving Model Classification by Optimizing the Training Dataset</h3>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/pdf/2507.16729">paper ↗</a>
-              <button class="chip" data-toggle="improving_abs" aria-expanded="false">abstract</button>
-            </div>
-            <div class="fold" id="improving_abs"><div><p class="abs">In the era of data-centric AI, the ability to curate high-quality training data is as crucial as model design. Coresets offer a principled approach to data reduction, enabling efficient learning on large datasets through importance sampling. However, conventional sensitivity-based coreset construction often falls short in optimizing for classification performance metrics, e.g., F 1 score, focusing instead on loss approximation. In this work, we present a systematic framework for tuning the coreset generation process to enhance downstream classification quality. Our method introduces new tunable parameters including deterministic sampling, class-wise allocation, and refinement via active sampling, beyond traditional sensitivity scores. Through extensive experiments on diverse datasets and classifiers, we demonstrate that tuned coresets can significantly outperform both vanilla coresets and full dataset training on key classification metrics, offering an effective path towards better and more efficient model training.</p></div></div>
-          </div>
-        </article>
-
-        <!-- ---------- Submitted ---------- -->
-        <div class="sub-label reveal">Submitted Papers</div>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt">
-              <object data="images/method.pdf" type="application/pdf">
-                <div class="placeholder">AXON</div>
-              </object>
-            </div>
-          </div>
-          <div class="pub-body">
-            <h3>Supportive Token Revealing for Fast Diffusion Language Model Decoding</h3>
-            <p class="authors">Giries Abu Ayoub, Mario Barbara, Lluís Pastor-Pérez, Tanja Bien, Aneesh Barthakur, Alaa Maalouf, <span class="me">Loay Mualem</span></p>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/abs/2606.04236">paper ↗</a>
-              <a class="chip" href="https://github.com/Jerryaa98/AXON.git">code ↗</a>
-              <button class="chip" data-toggle="axon_abs" aria-expanded="false">abstract</button>
-            </div>
-            <div class="fold" id="axon_abs"><div><p class="abs">Discrete diffusion language models can generate text efficiently by updating multiple masked positions in parallel, but this parallelism introduces a quality-latency trade-off. Aggressive decoding may commit mutually dependent tokens too early, while conservative decoding requires many denoising steps. Existing methods address this tension by deciding which tokens are safe to reveal using confidence or dependency criteria. However, avoiding unsafe commits does not necessarily make the remaining masked sequence easy to decode, since uncertain tokens may depend on masked tokens, creating a bottleneck for denoising steps. We propose AXON, a training-free module that can be added on top of existing parallel decoding strategies for diffusion language models. Rather than replacing the base decoder, AXON monitors the remaining uncertain masked tokens and intervenes only when their current state suggests that additional context is needed. It then shifts the criterion from which tokens are safest to reveal to which confident reveals would best support later denoising. AXON selects anchors, confident masked tokens that uncertain positions attend to, using attention, uncertainty, and confidence signals. Experiments on reasoning and code-generation benchmarks across multiple diffusion language models show that AXON improves the quality-latency trade-off of existing parallel decoders, often reducing the number of function evaluations while maintaining or improving accuracy.</p></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt">
-              <object data="images/symdrift_method.pdf" type="application/pdf">
-                <div class="placeholder">SymDrift</div>
-              </object>
-            </div>
-          </div>
-          <div class="pub-body">
-            <h3>SymDrift: One-Shot Generative Modeling under Symmetries</h3>
-            <p class="authors">Samir Darouich, Vinh Tong, Lluís Pastor-Pérez, Tanja Bien, <span class="me">Loay Mualem</span>, Mathias Niepert</p>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/abs/2605.06140">paper ↗</a>
-              <button class="chip" data-toggle="symdrift_abs" aria-expanded="false">abstract</button>
-            </div>
-            <div class="fold" id="symdrift_abs"><div><p class="abs">Generative modeling of physical systems, such as molecules, requires learning distributions that are invariant under global symmetries, such as rotations in three-dimensional space. Equivariant diffusion and flow matching models can incorporate such invariances effectively, even when trained on a non-invariant empirical distribution, but they typically rely on costly multi-step sampling. Recently, drifting models have emerged as an efficient alternative, enabling single-step generation and achieving state-of-the-art performance in generative modeling tasks. However, we show that drifting models face a symmetry-specific challenge, since an equivariant generator does not generally produce the same drifting field as the one obtained from the symmetrized target distribution. Addressing this issue would require expensive symmetrization of the empirical distribution. To avoid this cost, we propose SymDrift, a framework that makes the drifting field itself symmetry-aware. We introduce two complementary strategies: (i) a symmetrized drift in coordinate space based on optimal alignment, and (ii) a G-invariant embedding that removes symmetry ambiguity by construction. Empirically, SymDrift outperforms existing one-shot methods on standard benchmarks for conformer and transition state generation, while remaining competitive with significantly more expensive multi-step approaches. By enabling one-shot inference, SymDrift reduces computational overhead by up to 40× compared to existing baselines, making it promising for high-throughput applications such as virtual drug screening and large-scale reaction network exploration.</p></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt">
-              <object data="images/ARIA2.pdf" type="application/pdf">
-                <div class="placeholder">ARIA</div>
-              </object>
-            </div>
-          </div>
-          <div class="pub-body">
-            <h3>ARIA: Adaptive Region-Based Importance Allocation for Conditional Diffusion Distillation</h3>
-            <p class="authors"><span class="me">Loay Mualem</span>, Vinh Tong, Samir Darouich, Mathias Niepert</p>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/abs/2606.23898">paper ↗</a>
-              <button class="chip" data-toggle="aria_abs" aria-expanded="false">abstract</button>
-            </div>
-            <div class="fold" id="aria_abs"><div><p class="abs">Conditional diffusion distillation seeks to transfer a large teacher model to a smaller student while preserving alignment with conditioning inputs, but generalization is often difficult when the conditioning space is broad and training data is limited. In practice, only a restricted synthetic dataset is typically available while possible conditions (such as text prompts) are much larger, which makes uniform training inefficient. ARIA studies this challenge under realistic training budgets and evaluates performance across multiple student architectures. Experiments show consistent FID improvements, including up to 10% relative gains in unseen regimes and up to 40% faster convergence.</p></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/illustration_iid_vs_ood.png" alt="SpurAudio illustration"></div>
-          </div>
-          <div class="pub-body">
-            <h3>SpurAudio: A Benchmark for Studying Shortcut Learning in Few-Shot Audio Classification</h3>
-            <p class="authors">Giries Abu Ayoub, Morad Tukan, <span class="me">Loay Mualem</span></p>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/abs/2605.13672">paper ↗</a>
-              <button class="chip" data-toggle="spuraudio_abs" aria-expanded="false">abstract</button>
-            </div>
-            <div class="fold" id="spuraudio_abs"><div><p class="abs">Few-shot classification (FSC) is widely used for learning from limited labeled data, yet most evaluations implicitly assume that target concepts are independent of contextual cues. In real-world settings, however, examples often appear within rich contexts, allowing models to exploit spurious correlations between foreground content and background signals. While such effects have been studied in few-shot image classification, their role in few-shot audio classification remains largely unexplored, and existing audio benchmarks offer limited control over contextual structure. We introduce <b>SpurAudio</b>, a benchmark that leverages the natural separability of foreground events and background environments in audio to enable controlled, multi-level evaluation of contextual shifts across support and query sets. Using this benchmark, we show that many state-of-the-art few-shot methods suffer severe performance degradation when background correlations are disrupted, despite achieving similar accuracy under standard evaluation protocols. Moreover, methods that appear comparable under conventional benchmarks can exhibit markedly different sensitivity to spurious correlations, as few-shot performance is shaped by how well feature representations align with classifier heads, revealing systematic algorithmic strengths and vulnerabilities. These findings provide new insight into the behavior of few-shot methods in audio and highlight the need for benchmarks that explicitly probe context dependence when evaluating FSC models.</p></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/orbslam.png" alt="ORB-SLAM3 drones"></div>
-          </div>
-          <div class="pub-body">
-            <h3>ORBSLAM3-Enhanced Autonomous Toy Drones: Pioneering Indoor Exploration</h3>
-            <p class="authors">Murad Tukan, Fares Fares, Yotam Grufinkle, Ido Talmor, <span class="me">Loay Mualem</span>, Vladimir Braverman, Dan Feldman</p>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/abs/2312.13385">paper ↗</a>
-              <button class="chip" data-toggle="orb_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="orb_bib" aria-expanded="false">bibtex</button>
-            </div>
-            <div class="fold" id="orb_abs"><div><p class="abs">Navigating toy drones through uncharted GPS-denied indoor spaces poses significant difficulties due to their reliance on GPS for location determination. In such circumstances, the necessity for achieving proper navigation is a primary concern. In response to this formidable challenge, we introduce a real-time autonomous indoor exploration system tailored for drones equipped with a monocular RGB camera. Our system utilizes ORB-SLAM3, a state-of-the-art vision feature-based SLAM, to handle both the localization of toy drones and the mapping of unmapped indoor terrains. Aside from the practicability of ORB-SLAM3, the generated maps are represented as sparse point clouds, making them prone to the presence of outlier data. To address this challenge, we propose an outlier removal algorithm with provable guarantees. Furthermore, our system incorporates a novel exit detection algorithm, ensuring continuous exploration by the toy drone throughout the unfamiliar indoor environment. We also transform the sparse point to ensure proper path planning using existing path planners. To validate the efficacy and efficiency of our proposed system, we conducted offline and real-time experiments on the autonomous exploration of indoor spaces. The results from these endeavors demonstrate the effectiveness of our methods.</p></div></div>
-            <div class="fold" id="orb_bib"><div><pre>@article{tukan2023orbslam3,
-  title={Orbslam3-enhanced autonomous toy drones: Pioneering indoor exploration},
-  author={Tukan, Murad and Fares, Fares and Grufinkle, Yotam and Talmor, Ido and Mualem, Loay and Braverman, Vladimir and Feldman, Dan},
-  journal={arXiv preprint arXiv:2312.13385},
-  year={2023}
+        <div class="eyebrow reveal">Publications</div>
+        <h2 class="h2 reveal">All <em>papers</em></h2>
+        <div class="filters reveal" role="group" aria-label="Filter by topic">
+          <button class="on" data-f="all">All</button>
+          <button data-f="dllm">Diffusion LMs</button>
+          <button data-f="opt">Optimization</button>
+          <button data-f="data">Data &amp; coresets</button>
+          <button data-f="gen">Generative models</button>
+          <button data-f="other">Other</button>
+        </div>
+        <div class="year-group"><div class="year reveal">2026</div><div class="year-items">
+          <article class="pub reveal" data-topic="dllm">
+            <div class="pub-thumb tilt"><img src="images/thumbs/goldimask.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="feat-tag sm">GoldiMask</span><span class="vb pre">Preprint 2026</span></div>
+              <h4>Fine-Tuning Diffusion Language Models with Context Selection and Target Weighting</h4>
+              <p class="authors"><span class="me">Loay Mualem</span>, Lluís Pastor-Pérez, Vinh Tong, Andrei Manolache, Tanja Bien, Steffen Staab, Mathias Niepert</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2609.38385" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="chip" href="https://loaym.github.io/GoldiMask/" target="_blank" rel="noopener">project page<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="goldimask_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="goldimask_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="goldimask_abs"><div><p class="abs">Supervised fine-tuning of discrete diffusion language models masks some response tokens and trains the model to recover their original values from the visible context. The masking pattern therefore determines both the context available to the model and the tokens it learns to predict. Uniform random masking does not explicitly account for the interaction between these choices. We introduce GoldiMask, which selects tokens to reveal as context by approximately maximizing a submodular objective. This objective uses model signals to balance the benefit of revealing tokens against their value as prediction targets. GoldiMask then weights the remaining targets according to how they benefit from the selected context and their remaining learning potential. Across three backbones and three training datasets, GoldiMask achieves the highest average accuracy in most evaluated settings, demonstrating gains on both reasoning and code generation. Component ablations show that both context selection and target weighting contribute to the gains. GoldiMask also reduces decoding iterations on GSM8K and MATH-500 under confidence-threshold parallel decoding, while maintaining comparable accuracy at higher confidence thresholds.</p></div></div><div class="fold" id="goldimask_bib"><div><pre>@article{mualem2026goldimask,
+  title={Fine-Tuning Diffusion Language Models with Context Selection and Target Weighting},
+  author={Mualem, Loay and Pastor-Pérez, Lluís and Tong, Vinh and Manolache, Andrei and Bien, Tanja and Staab, Steffen and Niepert, Mathias},
+  journal={arXiv preprint arXiv:2609.38385},
+  year={2026}
 }</pre></div></div>
-          </div>
-        </article>
-
-        <!-- ---------- Publications ---------- -->
-        <div class="sub-label reveal">Publications</div>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/practical.png" alt="Practical 0.385-approximation"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Practical 0.385-Approximation for Submodular Maximization Subject to a Cardinality Constraint</h3>
-            <p class="authors">Murad Tukan, <span class="me">Loay Mualem</span>, Moran Feldman</p>
-            <span class="venue">NeurIPS 2024</span>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/abs/2405.13994">paper ↗</a>
-              <button class="chip" data-toggle="practical_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="practical_bib" aria-expanded="false">bibtex</button>
             </div>
-            <div class="fold" id="practical_abs"><div><p class="abs">Non-monotone constrained submodular maximization plays a crucial role in various machine learning applications. However, existing algorithms often struggle with a trade-off between approximation guarantees and practical efficiency. The current state-of-the-art is a recent 0.401-approximation algorithm, but its computational complexity makes it highly impractical. The best practical algorithms for the problem only guarantee 1/e-approximation. In this work, we present a novel algorithm for submodular maximization subject to a cardinality constraint that combines a guarantee of 0.385-approximation with a low and practical query complexity of O(n+k²). Furthermore, we evaluate the empirical performance of our algorithm in experiments based on various machine learning applications, including Movie Recommendation, Image Summarization, and more. These experiments demonstrate the efficacy of our approach.</p></div></div>
-            <div class="fold" id="practical_bib"><div><pre>@article{tukan2024practical,
+          </article>
+          <article class="pub reveal" data-topic="dllm">
+            <div class="pub-thumb tilt"><img src="images/thumbs/axon.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="feat-tag sm">AXON</span><span class="vb conf">AACL-IJCNLP 2026</span><span class="vb oral"><i></i>Oral</span></div>
+              <h4>Supportive Token Revealing for Fast Diffusion Language Model Decoding</h4>
+              <p class="authors">Giries Abu Ayoub, Mario Barbara, Lluís Pastor-Pérez, Tanja Bien, Aneesh Barthakur, Alaa Maalouf, <span class="me">Loay Mualem</span></p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2606.04236" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="chip" href="https://github.com/Jerryaa98/AXON" target="_blank" rel="noopener">code<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="axon_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="axon_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="axon_abs"><div><p class="abs">Discrete diffusion language models can generate text efficiently by updating multiple masked positions in parallel, but this parallelism introduces a quality-latency trade-off. Aggressive decoding may commit mutually dependent tokens too early, while conservative decoding requires many denoising steps. Existing methods address this tension by deciding which tokens are safe to reveal using confidence or dependency criteria. However, avoiding unsafe commits does not necessarily make the remaining masked sequence easy to decode, since uncertain tokens may depend on masked tokens, creating a bottleneck for denoising steps. We propose AXON, a training-free module that can be added on top of existing parallel decoding strategies for diffusion language models. Rather than replacing the base decoder, AXON monitors the remaining uncertain masked tokens and intervenes only when their current state suggests that additional context is needed. It then shifts the criterion from which tokens are safest to reveal to which confident reveals would best support later denoising. AXON selects anchors, confident masked tokens that uncertain positions attend to, using attention, uncertainty, and confidence signals. Experiments on reasoning and code-generation benchmarks across multiple diffusion language models show that AXON improves the quality-latency trade-off of existing parallel decoders, often reducing the number of function evaluations while maintaining or improving accuracy.</p></div></div><div class="fold" id="axon_bib"><div><pre>@article{abuayoub2026axon,
+  title={Supportive Token Revealing for Fast Diffusion Language Model Decoding},
+  author={Ayoub, Giries Abu and Barbara, Mario and Pastor-Pérez, Lluís and Bien, Tanja and Barthakur, Aneesh and Maalouf, Alaa and Mualem, Loay},
+  journal={arXiv preprint arXiv:2606.04236},
+  year={2026}
+}</pre></div></div>
+            </div>
+          </article>
+          <article class="pub reveal" data-topic="gen">
+            <div class="pub-thumb tilt"><img src="images/thumbs/symdrift.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="feat-tag sm">SymDrift</span><span class="vb neurips">NeurIPS 2026</span></div>
+              <h4>SymDrift: One-Shot Generative Modeling under Symmetries</h4>
+              <p class="authors">Samir Darouich, Vinh Tong, Lluís Pastor-Pérez, Tanja Bien, <span class="me">Loay Mualem</span>, Mathias Niepert</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2605.06140" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="symdrift_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="symdrift_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="symdrift_abs"><div><p class="abs">Generative modeling of physical systems, such as molecules, requires learning distributions that are invariant under global symmetries, such as rotations in three-dimensional space. Equivariant diffusion and flow matching models can incorporate such invariances effectively, even when trained on a non-invariant empirical distribution, but they typically rely on costly multi-step sampling. Recently, drifting models have emerged as an efficient alternative, enabling single-step generation and achieving state-of-the-art performance in generative modeling tasks. However, we show that drifting models face a symmetry-specific challenge, since an equivariant generator does not generally produce the same drifting field as the one obtained from the symmetrized target distribution. Addressing this issue would require expensive symmetrization of the empirical distribution. To avoid this cost, we propose SymDrift, a framework that makes the drifting field itself symmetry-aware. We introduce two complementary strategies: (i) a symmetrized drift in coordinate space based on optimal alignment, and (ii) a G-invariant embedding that removes symmetry ambiguity by construction. Empirically, SymDrift outperforms existing one-shot methods on standard benchmarks for conformer and transition state generation, while remaining competitive with significantly more expensive multi-step approaches. By enabling one-shot inference, SymDrift reduces computational overhead by up to 40× compared to existing baselines, making it promising for high-throughput applications such as virtual drug screening and large-scale reaction network exploration.</p></div></div><div class="fold" id="symdrift_bib"><div><pre>@article{darouich2026symdrift,
+  title={SymDrift: One-Shot Generative Modeling under Symmetries},
+  author={Darouich, Samir and Tong, Vinh and Pastor-Pérez, Lluís and Bien, Tanja and Mualem, Loay and Niepert, Mathias},
+  journal={arXiv preprint arXiv:2605.06140},
+  year={2026}
+}</pre></div></div>
+            </div>
+          </article>
+          <article class="pub reveal" data-topic="gen">
+            <div class="pub-thumb tilt"><img src="images/thumbs/aria.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb pre">Under review</span></div>
+              <h4>ARIA: Adaptive Region-Based Importance Allocation for Conditional Diffusion Distillation</h4>
+              <p class="authors"><span class="me">Loay Mualem</span>, Vinh Tong, Samir Darouich, Mathias Niepert</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2606.23898" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="aria_abs" aria-expanded="false">abstract</button></div>
+              <div class="fold" id="aria_abs"><div><p class="abs">Conditional diffusion distillation seeks to transfer a large teacher model to a smaller student while preserving alignment with conditioning inputs, but generalization is often difficult when the conditioning space is broad and training data is limited. In practice, only a restricted synthetic dataset is typically available while possible conditions (such as text prompts) are much larger, which makes uniform training inefficient. ARIA studies this challenge under realistic training budgets and evaluates performance across multiple student architectures. Experiments show consistent FID improvements, including up to 10% relative gains in unseen regimes and up to 40% faster convergence.</p></div></div>
+            </div>
+          </article>
+          <article class="pub reveal" data-topic="data">
+            <div class="pub-thumb tilt"><img src="images/thumbs/illustration_iid_vs_ood.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb pre">Under review</span></div>
+              <h4>SpurAudio: A Benchmark for Studying Shortcut Learning in Few-Shot Audio Classification</h4>
+              <p class="authors">Giries Abu Ayoub, Morad Tukan, <span class="me">Loay Mualem</span></p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2605.13672" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="spuraudio_abs" aria-expanded="false">abstract</button></div>
+              <div class="fold" id="spuraudio_abs"><div><p class="abs">Few-shot classification (FSC) is widely used for learning from limited labeled data, yet most evaluations implicitly assume that target concepts are independent of contextual cues. In real-world settings, however, examples often appear within rich contexts, allowing models to exploit spurious correlations between foreground content and background signals. While such effects have been studied in few-shot image classification, their role in few-shot audio classification remains largely unexplored, and existing audio benchmarks offer limited control over contextual structure. We introduce <b>SpurAudio</b>, a benchmark that leverages the natural separability of foreground events and background environments in audio to enable controlled, multi-level evaluation of contextual shifts across support and query sets. Using this benchmark, we show that many state-of-the-art few-shot methods suffer severe performance degradation when background correlations are disrupted, despite achieving similar accuracy under standard evaluation protocols. Moreover, methods that appear comparable under conventional benchmarks can exhibit markedly different sensitivity to spurious correlations, as few-shot performance is shaped by how well feature representations align with classifier heads, revealing systematic algorithmic strengths and vulnerabilities. These findings provide new insight into the behavior of few-shot methods in audio and highlight the need for benchmarks that explicitly probe context dependence when evaluating FSC models.</p></div></div>
+            </div>
+          </article>
+        </div></div>
+        <div class="year-group"><div class="year reveal">2025</div><div class="year-items">
+          <article class="pub reveal" data-topic="data">
+            <div class="pub-thumb tilt"><div class="ph"><span>coresets</span></div></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb pre">Preprint 2025</span></div>
+              <h4>Improving Model Classification by Optimizing the Training Dataset</h4>
+              
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/pdf/2507.16729" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="improving_abs" aria-expanded="false">abstract</button></div>
+              <div class="fold" id="improving_abs"><div><p class="abs">In the era of data-centric AI, the ability to curate high-quality training data is as crucial as model design. Coresets offer a principled approach to data reduction, enabling efficient learning on large datasets through importance sampling. However, conventional sensitivity-based coreset construction often falls short in optimizing for classification performance metrics, e.g., F 1 score, focusing instead on loss approximation. In this work, we present a systematic framework for tuning the coreset generation process to enhance downstream classification quality. Our method introduces new tunable parameters including deterministic sampling, class-wise allocation, and refinement via active sampling, beyond traditional sensitivity scores. Through extensive experiments on diverse datasets and classifiers, we demonstrate that tuned coresets can significantly outperform both vanilla coresets and full dataset training on key classification metrics, offering an effective path towards better and more efficient model training.</p></div></div>
+            </div>
+          </article>
+        </div></div>
+        <div class="year-group"><div class="year reveal">2024</div><div class="year-items">
+          <article class="pub reveal" data-topic="opt">
+            <div class="pub-thumb tilt"><img src="images/thumbs/practical.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb neurips">NeurIPS 2024</span></div>
+              <h4>Practical 0.385-Approximation for Submodular Maximization Subject to a Cardinality Constraint</h4>
+              <p class="authors">Murad Tukan, <span class="me">Loay Mualem</span>, Moran Feldman</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2405.13994" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="practical_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="practical_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="practical_abs"><div><p class="abs">Non-monotone constrained submodular maximization plays a crucial role in various machine learning applications. However, existing algorithms often struggle with a trade-off between approximation guarantees and practical efficiency. The current state-of-the-art is a recent 0.401-approximation algorithm, but its computational complexity makes it highly impractical. The best practical algorithms for the problem only guarantee 1/e-approximation. In this work, we present a novel algorithm for submodular maximization subject to a cardinality constraint that combines a guarantee of 0.385-approximation with a low and practical query complexity of O(n+k²). Furthermore, we evaluate the empirical performance of our algorithm in experiments based on various machine learning applications, including Movie Recommendation, Image Summarization, and more. These experiments demonstrate the efficacy of our approach.</p></div></div><div class="fold" id="practical_bib"><div><pre>@article{tukan2024practical,
   title={Practical $0.385$-Approximation for Submodular Maximization Subject to a Cardinality Constraint},
   author={Tukan, Murad and Mualem, Loay and Feldman, Moran},
   journal={Advances in Neural Information Processing Systems},
@@ -819,47 +586,48 @@
   pages={51223--51253},
   year={2024}
 }</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/bridging.png" alt="Bridging the gap"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Bridging the Gap Between General and Down-Closed Convex Sets in Submodular Maximization</h3>
-            <p class="authors"><span class="me">Loay Mualem</span>, Murad Tukan, Moran Feldman</p>
-            <span class="venue">IJCAI 2024</span>
-            <div class="pub-links">
-              <a class="chip" href="https://arxiv.org/abs/2310.17642">paper ↗</a>
-              <button class="chip" data-toggle="bridge_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="bridge_bib" aria-expanded="false">bibtex</button>
             </div>
-            <div class="fold" id="bridge_abs"><div><p class="abs">Optimization of DR-submodular functions has experienced a notable surge in significance in recent times, marking a pivotal development within the domain of non-convex optimization. Motivated by real-world scenarios, some recent works have delved into the maximization of non-monotone DR-submodular functions over general (not necessarily down-closed) convex set constraints. Up to this point, these works have all used the minimum L-infinity norm of any feasible solution as a parameter. Unfortunately, a recent hardness result due to Mualem and Feldman shows that this approach cannot yield a smooth interpolation between down-closed and non-down-closed constraints. In this work, we suggest novel offline and online algorithms that provably provide such an interpolation based on a natural decomposition of the convex body constraint into two distinct convex bodies: a down-closed convex body and a general convex body. We also empirically demonstrate the superiority of our proposed algorithms across three offline and two online applications.</p></div></div>
-            <div class="fold" id="bridge_bib"><div><pre>@article{mualem2024bridging,
+          </article>
+          <article class="pub reveal" data-topic="opt">
+            <div class="pub-thumb tilt"><img src="images/thumbs/bridging.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb conf">IJCAI 2024</span></div>
+              <h4>Bridging the Gap Between General and Down-Closed Convex Sets in Submodular Maximization</h4>
+              <p class="authors"><span class="me">Loay Mualem</span>, Murad Tukan, Moran Feldman</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2310.17642" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="bridge_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="bridge_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="bridge_abs"><div><p class="abs">Optimization of DR-submodular functions has experienced a notable surge in significance in recent times, marking a pivotal development within the domain of non-convex optimization. Motivated by real-world scenarios, some recent works have delved into the maximization of non-monotone DR-submodular functions over general (not necessarily down-closed) convex set constraints. Up to this point, these works have all used the minimum L-infinity norm of any feasible solution as a parameter. Unfortunately, a recent hardness result due to Mualem and Feldman shows that this approach cannot yield a smooth interpolation between down-closed and non-down-closed constraints. In this work, we suggest novel offline and online algorithms that provably provide such an interpolation based on a natural decomposition of the convex body constraint into two distinct convex bodies: a down-closed convex body and a general convex body. We also empirically demonstrate the superiority of our proposed algorithms across three offline and two online applications.</p></div></div><div class="fold" id="bridge_bib"><div><pre>@article{mualem2024bridging,
   title={Bridging the Gap Between General and Down-Closed Convex Sets in Submodular Maximization},
   author={Mualem, Loay and Tukan, Murad and Fledman, Moran},
   journal={arXiv preprint arXiv:2401.09251},
   year={2024}
 }</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/privacy.png" alt="Privacy preserving EPM"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Privacy Preserving Epigenetic PaceMaker: Stronger Privacy and Improved Efficiency</h3>
-            <p class="authors">Meir Goldenberg, <span class="me">Loay Mualem</span>, Amit Shahar, Sagi Snir, Adi Akavia</p>
-            <span class="venue">Genome Research</span>
-            <div class="pub-links">
-              <a class="chip" href="https://www.biorxiv.org/content/biorxiv/early/2024/02/20/2024.02.15.580590.full.pdf">paper ↗</a>
-              <button class="chip" data-toggle="privacy_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="privacy_bib" aria-expanded="false">bibtex</button>
             </div>
-            <div class="fold" id="privacy_abs"><div><p class="abs">DNA methylation data plays a crucial role in estimating chronological age in mammals, offering real-time insights into an individual's aging process. The Epigenetic Pacemaker (EPM) model allows inference of the biological age as deviations from the population trend. Given the sensitivity of this data, it is essential to safeguard both inputs and outputs of the EPM model. In a recent study by Goldenberg et al., a privacy-preserving approach for EPM computation was introduced, utilizing Fully Homomorphic Encryption (FHE). However, their method had limitations, including having high communication complexity and being impractical for large datasets. Our work presents a new privacy preserving protocol for EPM computation, analytically improving both privacy and complexity. Notably, we employ a single server for the secure computation phase while ensuring privacy even in the event of server corruption (compared to requiring two non-colluding servers in Goldenberg et al). Using techniques from symbolic algebra and number theory, the new protocol eliminates the need for communication during secure computation, significantly improves asymptotic runtime and offers better compatibility to parallel computing for further time complexity reduction. We have implemented our protocol, demonstrating its ability to produce results similar to the standard (insecure) EPM model with substantial performance improvement compared to Goldenberg et al. These findings hold promise for enhancing data security in medical applications where personal privacy is paramount. The generality of both the new approach and the EPM, suggests that this protocol may be useful to other uses employing similar expectation maximization techniques.</p></div></div>
-            <div class="fold" id="privacy_bib"><div><pre>@inproceedings{goldenberg2024privacy,
+          </article>
+          <article class="pub reveal" data-topic="opt">
+            <div class="pub-thumb tilt"><img src="images/thumbs/minmax.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb conf">AISTATS 2024</span></div>
+              <h4>Submodular Minimax Optimization: Finding Effective Sets</h4>
+              <p class="authors"><span class="me">Loay Mualem</span>, Ethan R. Elenberg, Moran Feldman, Amin Karbasi</p>
+              <div class="pub-links"><a class="chip" href="https://proceedings.mlr.press/v238/raed-mualem24a.html" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="minmax_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="minmax_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="minmax_abs"><div><p class="abs">Despite the rich existing literature about minimax optimization in continuous settings, only very partial results of this kind have been obtained for combinatorial settings. In this paper, we fill this gap by providing a characterization of submodular minimax optimization, the problem of finding a set (for either the min or the max player) that is effective against every possible response. We show when and under what conditions we can find such sets. We also demonstrate how minimax submodular optimization provides robust solutions for downstream machine learning applications such as (i) prompt engineering in large language models, (ii) identifying robust waiting locations for ride-sharing, (iii) kernelization of the difficulty of instances of the last setting, and (iv) finding adversarial images. Our experiments show that our proposed algorithms consistently outperform other baselines.</p></div></div><div class="fold" id="minmax_bib"><div><pre>@inproceedings{mualem2024submodular,
+  title={Submodular minimax optimization: Finding effective sets},
+  author={Mualem, Loay Raed and Elenberg, Ethan R and Feldman, Moran and Karbasi, Amin},
+  booktitle={International Conference on Artificial Intelligence and Statistics},
+  pages={1081--1089},
+  year={2024},
+  organization={PMLR}
+}</pre></div></div>
+            </div>
+          </article>
+          <article class="pub reveal" data-topic="other">
+            <div class="pub-thumb tilt"><img src="images/thumbs/privacy.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb journal">Genome Research</span></div>
+              <h4>Privacy Preserving Epigenetic PaceMaker: Stronger Privacy and Improved Efficiency</h4>
+              <p class="authors">Meir Goldenberg, <span class="me">Loay Mualem</span>, Amit Shahar, Sagi Snir, Adi Akavia</p>
+              <div class="pub-links"><a class="chip" href="https://www.biorxiv.org/content/biorxiv/early/2024/02/20/2024.02.15.580590.full.pdf" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="privacy_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="privacy_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="privacy_abs"><div><p class="abs">DNA methylation data plays a crucial role in estimating chronological age in mammals, offering real-time insights into an individual's aging process. The Epigenetic Pacemaker (EPM) model allows inference of the biological age as deviations from the population trend. Given the sensitivity of this data, it is essential to safeguard both inputs and outputs of the EPM model. In a recent study by Goldenberg et al., a privacy-preserving approach for EPM computation was introduced, utilizing Fully Homomorphic Encryption (FHE). However, their method had limitations, including having high communication complexity and being impractical for large datasets. Our work presents a new privacy preserving protocol for EPM computation, analytically improving both privacy and complexity. Notably, we employ a single server for the secure computation phase while ensuring privacy even in the event of server corruption (compared to requiring two non-colluding servers in Goldenberg et al). Using techniques from symbolic algebra and number theory, the new protocol eliminates the need for communication during secure computation, significantly improves asymptotic runtime and offers better compatibility to parallel computing for further time complexity reduction. We have implemented our protocol, demonstrating its ability to produce results similar to the standard (insecure) EPM model with substantial performance improvement compared to Goldenberg et al. These findings hold promise for enhancing data security in medical applications where personal privacy is paramount. The generality of both the new approach and the EPM, suggests that this protocol may be useful to other uses employing similar expectation maximization techniques.</p></div></div><div class="fold" id="privacy_bib"><div><pre>@inproceedings{goldenberg2024privacy,
   title={Privacy Preserving Epigenetic PaceMaker: Stronger Privacy and Improved Efficiency},
   author={Goldenberg, Meir and Mualem, Loay and Shahar, Amit and Snir, Sagi and Akavia, Adi},
   booktitle={International Conference on Research in Computational Molecular Biology},
@@ -867,24 +635,16 @@
   year={2024},
   organization={Springer}
 }</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/Econeuro.png" alt="Econeurobiology"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Econeurobiology and Brain Development in Children: Key Factors Affecting Development, Behavioral Outcomes, and School Interventions</h3>
-            <p class="authors">Raed Mualem, Leon Morales-Quezada, Rania Hussein Farraj, Shir Shance, Dana Hodaya Bernshtein, Sapir Cohen, <span class="me">Loay Mualem</span>, Niven Salem, Rivka Riki Yehuda, Yusra Zbedat, and others</p>
-            <span class="venue">Frontiers in Public Health 2024</span>
-            <div class="pub-links">
-              <a class="chip" href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2024.1376075/full">paper ↗</a>
-              <button class="chip" data-toggle="econeuro_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="econeuro_bib" aria-expanded="false">bibtex</button>
             </div>
-            <div class="fold" id="econeuro_abs"><div><p class="abs">The Econeurobiology of the brain describes the environment in which an individual's brain develops. This paper explores the complex neural mechanisms that support and evaluate enrichment at various stages of development, providing an overview of how they contribute to plasticity and enhancement of both achievement and health. It explores the deep benefits of enrichment and contrasts them with the negative effects of trauma and stress on brain development. In addition, the paper strongly emphasizes the integration of Gardner's intelligence types into the school curriculum environment. It emphasizes the importance of linking various intelligence traits to educational strategies to ensure a holistic approach to cognitive development. In the field of Econeurobiology, this work explains the central role of the environment in shaping the development of the brain. It examines brain connections and plasticity and reveals the impact of certain environmental factors on brain development in early and mid-childhood. In particular, the six key factors highlighted are an environment of support, nutrition, physical activity, music, sleep, and cognitive strategies, highlighting their potential to improve cognitive abilities, memory, learning, self-regulation, and social and emotional development. This paper also investigates the social determinants of health and education in the context of Econeurobiology. It emphasizes the transformative power of education in society, especially in vulnerable communities facing global challenges in accessing quality education.</p></div></div>
-            <div class="fold" id="econeuro_bib"><div><pre>@article{mualem2024econeurobiology,
+          </article>
+          <article class="pub reveal" data-topic="other">
+            <div class="pub-thumb tilt"><img src="images/thumbs/Econeuro.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb journal">Frontiers in Public Health 2024</span></div>
+              <h4>Econeurobiology and Brain Development in Children: Key Factors Affecting Development, Behavioral Outcomes, and School Interventions</h4>
+              <p class="authors">Raed Mualem, Leon Morales-Quezada, Rania Hussein Farraj, Shir Shance, Dana Hodaya Bernshtein, Sapir Cohen, <span class="me">Loay Mualem</span>, Niven Salem, Rivka Riki Yehuda, Yusra Zbedat, and others</p>
+              <div class="pub-links"><a class="chip" href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2024.1376075/full" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="econeuro_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="econeuro_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="econeuro_abs"><div><p class="abs">The Econeurobiology of the brain describes the environment in which an individual's brain develops. This paper explores the complex neural mechanisms that support and evaluate enrichment at various stages of development, providing an overview of how they contribute to plasticity and enhancement of both achievement and health. It explores the deep benefits of enrichment and contrasts them with the negative effects of trauma and stress on brain development. In addition, the paper strongly emphasizes the integration of Gardner's intelligence types into the school curriculum environment. It emphasizes the importance of linking various intelligence traits to educational strategies to ensure a holistic approach to cognitive development. In the field of Econeurobiology, this work explains the central role of the environment in shaping the development of the brain. It examines brain connections and plasticity and reveals the impact of certain environmental factors on brain development in early and mid-childhood. In particular, the six key factors highlighted are an environment of support, nutrition, physical activity, music, sleep, and cognitive strategies, highlighting their potential to improve cognitive abilities, memory, learning, self-regulation, and social and emotional development. This paper also investigates the social determinants of health and education in the context of Econeurobiology. It emphasizes the transformative power of education in society, especially in vulnerable communities facing global challenges in accessing quality education.</p></div></div><div class="fold" id="econeuro_bib"><div><pre>@article{mualem2024econeurobiology,
   title={Econeurobiology and brain development in children: key factors affecting development, behavioral outcomes, and school interventions},
   author={Mualem, Raed and Morales-Quezada, Leon and Farraj, Rania Hussein and Shance, Shir and Bernshtein, Dana Hodaya and Cohen, Sapir and Mualem, Loay and Salem, Niven and Yehuda, Rivka Riki and Zbedat, Yusra and others},
   journal={Frontiers in public health},
@@ -893,49 +653,33 @@
   year={2024},
   publisher={Frontiers Media SA}
 }</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/minmax.png" alt="Submodular minimax optimization"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Submodular Minimax Optimization: Finding Effective Sets</h3>
-            <p class="authors"><span class="me">Loay Mualem</span>, Ethan R. Elenberg, Moran Feldman, Amin Karbasi</p>
-            <span class="venue">AISTATS 2024</span>
-            <div class="pub-links">
-              <a class="chip" href="https://proceedings.mlr.press/v238/raed-mualem24a.html">paper ↗</a>
-              <button class="chip" data-toggle="minmax_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="minmax_bib" aria-expanded="false">bibtex</button>
             </div>
-            <div class="fold" id="minmax_abs"><div><p class="abs">Despite the rich existing literature about minimax optimization in continuous settings, only very partial results of this kind have been obtained for combinatorial settings. In this paper, we fill this gap by providing a characterization of submodular minimax optimization, the problem of finding a set (for either the min or the max player) that is effective against every possible response. We show when and under what conditions we can find such sets. We also demonstrate how minimax submodular optimization provides robust solutions for downstream machine learning applications such as (i) prompt engineering in large language models, (ii) identifying robust waiting locations for ride-sharing, (iii) kernelization of the difficulty of instances of the last setting, and (iv) finding adversarial images. Our experiments show that our proposed algorithms consistently outperform other baselines.</p></div></div>
-            <div class="fold" id="minmax_bib"><div><pre>@inproceedings{mualem2024submodular,
-  title={Submodular minimax optimization: Finding effective sets},
-  author={Mualem, Loay Raed and Elenberg, Ethan R and Feldman, Moran and Karbasi, Amin},
-  booktitle={International Conference on Artificial Intelligence and Statistics},
-  pages={1081--1089},
-  year={2024},
-  organization={PMLR}
+          </article>
+        </div></div>
+        <div class="year-group"><div class="year reveal">2023</div><div class="year-items">
+          <article class="pub reveal" data-topic="other">
+            <div class="pub-thumb tilt"><img src="images/thumbs/orbslam.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb pre">Preprint 2023</span></div>
+              <h4>ORBSLAM3-Enhanced Autonomous Toy Drones: Pioneering Indoor Exploration</h4>
+              <p class="authors">Murad Tukan, Fares Fares, Yotam Grufinkle, Ido Talmor, <span class="me">Loay Mualem</span>, Vladimir Braverman, Dan Feldman</p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2312.13385" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="orb_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="orb_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="orb_abs"><div><p class="abs">Navigating toy drones through uncharted GPS-denied indoor spaces poses significant difficulties due to their reliance on GPS for location determination. In such circumstances, the necessity for achieving proper navigation is a primary concern. In response to this formidable challenge, we introduce a real-time autonomous indoor exploration system tailored for drones equipped with a monocular RGB camera. Our system utilizes ORB-SLAM3, a state-of-the-art vision feature-based SLAM, to handle both the localization of toy drones and the mapping of unmapped indoor terrains. Aside from the practicability of ORB-SLAM3, the generated maps are represented as sparse point clouds, making them prone to the presence of outlier data. To address this challenge, we propose an outlier removal algorithm with provable guarantees. Furthermore, our system incorporates a novel exit detection algorithm, ensuring continuous exploration by the toy drone throughout the unfamiliar indoor environment. We also transform the sparse point to ensure proper path planning using existing path planners. To validate the efficacy and efficiency of our proposed system, we conducted offline and real-time experiments on the autonomous exploration of indoor spaces. The results from these endeavors demonstrate the effectiveness of our methods.</p></div></div><div class="fold" id="orb_bib"><div><pre>@article{tukan2023orbslam3,
+  title={Orbslam3-enhanced autonomous toy drones: Pioneering indoor exploration},
+  author={Tukan, Murad and Fares, Fares and Grufinkle, Yotam and Talmor, Ido and Mualem, Loay and Braverman, Vladimir and Feldman, Dan},
+  journal={arXiv preprint arXiv:2312.13385},
+  year={2023}
 }</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/resolving.png" alt="Resolving approximability"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Resolving the Approximability of Offline and Online Non-monotone DR-Submodular Maximization over General Convex Sets</h3>
-            <p class="authors"><span class="me">Loay Mualem</span>, Moran Feldman</p>
-            <span class="venue">AISTATS 2023</span>
-            <div class="pub-links">
-              <a class="chip" href="https://proceedings.mlr.press/v206/mualem23a.html">paper ↗</a>
-              <button class="chip" data-toggle="resolving_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="resolving_bib" aria-expanded="false">bibtex</button>
             </div>
-            <div class="fold" id="resolving_abs"><div><p class="abs">In recent years, maximization of DR-submodular continuous functions became an important research field, with many real-world applications in the domains of machine learning, communication systems, operation research, and economics. Most of the works in this field study maximization subject to down-closed convex set constraints due to an inapproximability result. However, Durr et al. showed that one can bypass this inapproximability by proving approximation ratios that are functions of m, the minimum L-infinity-norm of any feasible vector. Given this observation, it is possible to get results for maximizing a DR-submodular function subject to general convex set constraints, which has led to multiple works on this problem. The most recent of which is a polynomial time 1/4(1 − m)-approximation offline algorithm due to Du. However, only a sub-exponential time (1/3√3)(1 − m)-approximation algorithm is known for the corresponding online problem. In this work, we present a polynomial time online algorithm matching the 1/4(1 − m)-approximation of the state-of-the-art offline algorithm. We also present an inapproximability result showing that our online algorithm and Du's offline algorithm are both optimal in a strong sense. Finally, we study the empirical performance of our algorithm and the algorithm of Du (which was only theoretically studied previously), and show that they consistently outperform previously suggested algorithms on revenue maximization, location summarization, and quadratic programming applications.</p></div></div>
-            <div class="fold" id="resolving_bib"><div><pre>@inproceedings{mualem2023resolving,
+          </article>
+          <article class="pub reveal" data-topic="opt">
+            <div class="pub-thumb tilt"><img src="images/thumbs/resolving.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb conf">AISTATS 2023</span></div>
+              <h4>Resolving the Approximability of Offline and Online Non-monotone DR-Submodular Maximization over General Convex Sets</h4>
+              <p class="authors"><span class="me">Loay Mualem</span>, Moran Feldman</p>
+              <div class="pub-links"><a class="chip" href="https://proceedings.mlr.press/v206/mualem23a.html" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="resolving_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="resolving_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="resolving_abs"><div><p class="abs">In recent years, maximization of DR-submodular continuous functions became an important research field, with many real-world applications in the domains of machine learning, communication systems, operation research, and economics. Most of the works in this field study maximization subject to down-closed convex set constraints due to an inapproximability result. However, Durr et al. showed that one can bypass this inapproximability by proving approximation ratios that are functions of m, the minimum L-infinity-norm of any feasible vector. Given this observation, it is possible to get results for maximizing a DR-submodular function subject to general convex set constraints, which has led to multiple works on this problem. The most recent of which is a polynomial time 1/4(1 − m)-approximation offline algorithm due to Du. However, only a sub-exponential time (1/3√3)(1 − m)-approximation algorithm is known for the corresponding online problem. In this work, we present a polynomial time online algorithm matching the 1/4(1 − m)-approximation of the state-of-the-art offline algorithm. We also present an inapproximability result showing that our online algorithm and Du's offline algorithm are both optimal in a strong sense. Finally, we study the empirical performance of our algorithm and the algorithm of Du (which was only theoretically studied previously), and show that they consistently outperform previously suggested algorithms on revenue maximization, location summarization, and quadratic programming applications.</p></div></div><div class="fold" id="resolving_bib"><div><pre>@inproceedings{mualem2023resolving,
   title={Resolving the approximability of offline and online non-monotone dr-submodular maximization over general convex sets},
   author={Mualem, Loay and Feldman, Moran},
   booktitle={International Conference on Artificial Intelligence and Statistics},
@@ -943,74 +687,16 @@
   year={2023},
   organization={PMLR}
 }</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/using.png" alt="Partial monotonicity"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Using Partial Monotonicity in Submodular Maximization</h3>
-            <p class="authors"><span class="me">Loay Mualem</span>, Moran Feldman</p>
-            <span class="venue">NeurIPS 2022</span>
-            <div class="pub-links">
-              <a class="chip" href="https://proceedings.neurips.cc/paper_files/paper/2022/file/1227a7a80529ecfe033065b9fcc5a042-Paper-Conference.pdf">paper ↗</a>
-              <button class="chip" data-toggle="using_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="using_bib" aria-expanded="false">bibtex</button>
             </div>
-            <div class="fold" id="using_abs"><div><p class="abs">Over the last two decades, submodular function maximization has been the workhorse of many discrete optimization problems in machine learning applications. Traditionally, the study of submodular functions was based on binary function properties, but recent works began to consider continuous function properties such as the submodularity ratio and the curvature. The monotonicity property of set functions plays a central role in submodular maximization. Nevertheless, no continuous version of this property has been suggested to date (as far as we know), which is unfortunate since submodular functions that are almost monotone often arise in machine learning applications. In this work, we fill this gap by defining the monotonicity ratio, which is a continuous version of the monotonicity property. We then show that for many standard submodular maximization algorithms one can prove new approximation guarantees that depend on the monotonicity ratio; leading to improved approximation ratios for the common machine learning applications of movie recommendation, quadratic programming, image summarization, and ride-share optimization.</p></div></div>
-            <div class="fold" id="using_bib"><div><pre>@article{mualem2022using,
-  title={Using partial monotonicity in submodular maximization},
-  author={Mualem, Loay and Feldman, Moran},
-  journal={Advances in Neural Information Processing Systems},
-  volume={35},
-  pages={2723--2736},
-  year={2022}
-}</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/prune.png" alt="Pruning neural networks"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Pruning Neural Networks via Coresets and Convex Geometry: Towards No Assumptions</h3>
-            <p class="authors">Murad Tukan, <span class="me">Loay Mualem</span>, Alaa Maalouf</p>
-            <span class="venue">NeurIPS 2022</span>
-            <div class="pub-links">
-              <a class="chip" href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/f7fc38fdd95fd146a471791b93ff9f12-Abstract-Conference.html">paper ↗</a>
-              <button class="chip" data-toggle="prune_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="prune_bib" aria-expanded="false">bibtex</button>
-            </div>
-            <div class="fold" id="prune_abs"><div><p class="abs">Pruning is one of the predominant approaches for compressing deep neural networks (DNNs). Lately, coresets (provable data summarizations) were leveraged for pruning DNNs, adding the advantage of theoretical guarantees on the trade-off between the compression rate and the approximation error. However, coresets in this domain were either data dependant or generated under restrictive assumptions on both the model's weights and inputs. In real-world scenarios, such assumptions are rarely satisfied, limiting the applicability of coresets. To this end, we suggest a novel and robust framework for computing such coresets under mild assumptions on the model's weights and without any assumption on the training data. The idea is to compute the importance of each neuron in each layer with respect to the output of the following layer. This is achieved by an elegant combination of Löwner ellipsoid and Caratheodory theorem. Our method is simultaneously data-independent, applicable to various networks and datasets (due to the simplified assumptions), and theoretically supported. Experimental results show that our method outperforms existing coreset based neural pruning approaches across a wide range of networks and datasets. For example, our method achieved a 62% compression rate on ResNet50 on ImageNet with 1.09% drop in accuracy.</p></div></div>
-            <div class="fold" id="prune_bib"><div><pre>@article{tukan2022pruning,
-  title={Pruning neural networks via coresets and convex geometry: Towards no assumptions},
-  author={Tukan, Murad and Mualem, Loay and Maalouf, Alaa},
-  journal={Advances in Neural Information Processing Systems},
-  volume={35},
-  pages={38003--38019},
-  year={2022}
-}</pre></div></div>
-          </div>
-        </article>
-
-        <article class="card pub reveal">
-          <div class="pub-thumb-scene">
-            <div class="pub-thumb tilt"><img src="images/binpacking.png" alt="Online bin packing"></div>
-          </div>
-          <div class="pub-body">
-            <h3>Online Bin Packing of Squares and Cubes</h3>
-            <p class="authors">Leah Epstein, <span class="me">Loay Mualem</span></p>
-            <span class="venue">Algorithmica</span>
-            <div class="pub-links">
-              <a class="chip" href="https://link.springer.com/article/10.1007/s00453-022-01078-9">paper ↗</a>
-              <button class="chip" data-toggle="packing_abs" aria-expanded="false">abstract</button>
-              <button class="chip" data-toggle="packing_bib" aria-expanded="false">bibtex</button>
-            </div>
-            <div class="fold" id="packing_abs"><div><p class="abs">In the d-dimensional online bin packing problem, d-dimensional cubes of positive sizes no larger than 1 are presented one by one to be assigned to positions in d-dimensional unit cube bins. In this work, we provide improved upper bounds on the asymptotic competitive ratio for square and cube bin packing problems, where our bounds do not exceed 2.0885 and 2.5735 for square and cube packing, respectively. To achieve these results, we adapt and improve a previously designed harmonic-type algorithm, and apply a different method for defining weight functions. We detect deficiencies in the state-of-the-art results by providing counter-examples to the current best algorithms and their analysis, where the claimed bounds were 2.1187 for square packing and 2.6161 for cube packing.</p></div></div>
-            <div class="fold" id="packing_bib"><div><pre>@article{epstein2023online,
+          </article>
+          <article class="pub reveal" data-topic="opt">
+            <div class="pub-thumb tilt"><img src="images/thumbs/binpacking.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb journal">Algorithmica</span></div>
+              <h4>Online Bin Packing of Squares and Cubes</h4>
+              <p class="authors">Leah Epstein, <span class="me">Loay Mualem</span></p>
+              <div class="pub-links"><a class="chip" href="https://link.springer.com/article/10.1007/s00453-022-01078-9" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="packing_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="packing_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="packing_abs"><div><p class="abs">In the d-dimensional online bin packing problem, d-dimensional cubes of positive sizes no larger than 1 are presented one by one to be assigned to positions in d-dimensional unit cube bins. In this work, we provide improved upper bounds on the asymptotic competitive ratio for square and cube bin packing problems, where our bounds do not exceed 2.0885 and 2.5735 for square and cube packing, respectively. To achieve these results, we adapt and improve a previously designed harmonic-type algorithm, and apply a different method for defining weight functions. We detect deficiencies in the state-of-the-art results by providing counter-examples to the current best algorithms and their analysis, where the claimed bounds were 2.1187 for square packing and 2.6161 for cube packing.</p></div></div><div class="fold" id="packing_bib"><div><pre>@article{epstein2023online,
   title={Online bin packing of squares and cubes},
   author={Epstein, Leah and Mualem, Loay},
   journal={Algorithmica},
@@ -1020,184 +706,312 @@
   year={2023},
   publisher={Springer}
 }</pre></div></div>
-          </div>
-        </article>
-
+            </div>
+          </article>
+        </div></div>
+        <div class="year-group"><div class="year reveal">2022</div><div class="year-items">
+          <article class="pub reveal" data-topic="opt">
+            <div class="pub-thumb tilt"><img src="images/thumbs/using.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb neurips">NeurIPS 2022</span></div>
+              <h4>Using Partial Monotonicity in Submodular Maximization</h4>
+              <p class="authors"><span class="me">Loay Mualem</span>, Moran Feldman</p>
+              <div class="pub-links"><a class="chip" href="https://proceedings.neurips.cc/paper_files/paper/2022/file/1227a7a80529ecfe033065b9fcc5a042-Paper-Conference.pdf" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="using_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="using_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="using_abs"><div><p class="abs">Over the last two decades, submodular function maximization has been the workhorse of many discrete optimization problems in machine learning applications. Traditionally, the study of submodular functions was based on binary function properties, but recent works began to consider continuous function properties such as the submodularity ratio and the curvature. The monotonicity property of set functions plays a central role in submodular maximization. Nevertheless, no continuous version of this property has been suggested to date (as far as we know), which is unfortunate since submodular functions that are almost monotone often arise in machine learning applications. In this work, we fill this gap by defining the monotonicity ratio, which is a continuous version of the monotonicity property. We then show that for many standard submodular maximization algorithms one can prove new approximation guarantees that depend on the monotonicity ratio; leading to improved approximation ratios for the common machine learning applications of movie recommendation, quadratic programming, image summarization, and ride-share optimization.</p></div></div><div class="fold" id="using_bib"><div><pre>@article{mualem2022using,
+  title={Using partial monotonicity in submodular maximization},
+  author={Mualem, Loay and Feldman, Moran},
+  journal={Advances in Neural Information Processing Systems},
+  volume={35},
+  pages={2723--2736},
+  year={2022}
+}</pre></div></div>
+            </div>
+          </article>
+          <article class="pub reveal" data-topic="data">
+            <div class="pub-thumb tilt"><img src="images/thumbs/prune.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb neurips">NeurIPS 2022</span></div>
+              <h4>Pruning Neural Networks via Coresets and Convex Geometry: Towards No Assumptions</h4>
+              <p class="authors">Murad Tukan, <span class="me">Loay Mualem</span>, Alaa Maalouf</p>
+              <div class="pub-links"><a class="chip" href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/f7fc38fdd95fd146a471791b93ff9f12-Abstract-Conference.html" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="prune_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="prune_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="prune_abs"><div><p class="abs">Pruning is one of the predominant approaches for compressing deep neural networks (DNNs). Lately, coresets (provable data summarizations) were leveraged for pruning DNNs, adding the advantage of theoretical guarantees on the trade-off between the compression rate and the approximation error. However, coresets in this domain were either data dependant or generated under restrictive assumptions on both the model's weights and inputs. In real-world scenarios, such assumptions are rarely satisfied, limiting the applicability of coresets. To this end, we suggest a novel and robust framework for computing such coresets under mild assumptions on the model's weights and without any assumption on the training data. The idea is to compute the importance of each neuron in each layer with respect to the output of the following layer. This is achieved by an elegant combination of Löwner ellipsoid and Caratheodory theorem. Our method is simultaneously data-independent, applicable to various networks and datasets (due to the simplified assumptions), and theoretically supported. Experimental results show that our method outperforms existing coreset based neural pruning approaches across a wide range of networks and datasets. For example, our method achieved a 62% compression rate on ResNet50 on ImageNet with 1.09% drop in accuracy.</p></div></div><div class="fold" id="prune_bib"><div><pre>@article{tukan2022pruning,
+  title={Pruning neural networks via coresets and convex geometry: Towards no assumptions},
+  author={Tukan, Murad and Mualem, Loay and Maalouf, Alaa},
+  journal={Advances in Neural Information Processing Systems},
+  volume={35},
+  pages={38003--38019},
+  year={2022}
+}</pre></div></div>
+            </div>
+          </article>
+        </div></div>
       </div>
     </section>
 
-    <!-- =================== Footer =================== -->
+    <!-- ============================== EXPERIENCE ============================== -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="eyebrow reveal">Experience</div>
+        <h2 class="h2 reveal">Where I've <em>worked</em></h2>
+        <div class="exp">
+          <div class="exp-card reveal" style="--d:0s"><div class="exp-in tilt">
+            <span class="now">Now</span>
+            <div class="logos"><img src="images/logo2.png" alt="IMPRS-IS"><img src="images/logo1.png" alt="University of Stuttgart"></div>
+            <h3>IMPRS-IS &amp; University of Stuttgart</h3>
+            <p class="r">Postdoctoral Researcher</p>
+            <p class="d">Oct 2025 — present</p>
+          </div></div>
+          <div class="exp-card reveal" style="--d:.08s"><div class="exp-in tilt">
+            <div class="logos solo"><img src="images/dh2.png" alt="DataHeroes"></div>
+            <h3>DataHeroes</h3>
+            <p class="r">Lead DL &amp; LLM Researcher</p>
+            <p class="d">Apr 2023 — Aug 2025</p>
+          </div></div>
+          <div class="exp-card reveal" style="--d:.16s"><div class="exp-in tilt">
+            <div class="logos solo"><img src="images/hu.png" alt="University of Haifa"></div>
+            <h3>University of Haifa</h3>
+            <p class="r">M.Sc. &amp; Ph.D. in Computer Science</p>
+            <p class="d">Mar 2018 — Mar 2021 · Oct 2021 — Aug 2025</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TEACHING ============================== -->
+    <section id="teaching">
+      <div class="wrap">
+        <div class="eyebrow reveal">Teaching</div>
+        <h2 class="h2 reveal">In the <em>classroom</em></h2>
+        <p class="teach-sub reveal">University of Haifa</p>
+        <div class="teach">
+          <div class="reveal"><span class="y">2022–2024</span><span class="t">Lecturer, Introduction to Computer Science</span></div>
+          <div class="reveal"><span class="y">2022–2024</span><span class="t">B.Sc. final projects supervisor and mentor</span></div>
+          <div class="reveal"><span class="y">2021–2023</span><span class="t">Lecturer, Introduction to Mathematics for first-year students</span></div>
+          <div class="reveal"><span class="y">2017–2021</span><span class="t">Head TA, Introduction to Algorithms</span></div>
+          <div class="reveal"><span class="y">2016–17, 2021–22</span><span class="t">Head TA, Data Structures</span></div>
+          <div class="reveal"><span class="y">2018–2021</span><span class="t">Head TA, Introduction to Compilers</span></div>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <div class="line"></div>
-      <p>© <span id="year"></span> Loay Mualem · Original layout inspired by <a href="https://people.eecs.berkeley.edu/~pathak/">this template</a>.</p>
+      <div class="wrap">
+        <div class="sig">Loay Mualem</div>
+        <div class="links">
+          <a href="files/Loay_CV%20(1).pdf" target="_blank" rel="noopener">CV</a>
+          <a href="https://scholar.google.com/citations?user=kMWFvg4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+          <a href="https://github.com/LoayM" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://il.linkedin.com/in/loay-mualem" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p>© <span id="year">2026</span> Loay Mualem · Stuttgart</p>
+      </div>
     </footer>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
   <script>
-    /* ============================= Theme toggle ============================= */
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var theme = saved || 'dark';
-      document.documentElement.setAttribute('data-theme', theme);
-      document.getElementById('themeToggle').addEventListener('click', function () {
-        theme = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem('theme', theme); } catch (e) {}
-        if (window.__updateSceneTheme) window.__updateSceneTheme();
-      });
-    })();
+  (function(){
+    var root=document.documentElement;
+    var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('year').textContent=new Date().getFullYear();
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    /* theme */
+    document.getElementById('themeToggle').addEventListener('click',function(){
+      var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',t);try{localStorage.setItem('lm-theme',t);}catch(e){}
+      if(window.__sceneTheme)window.__sceneTheme();
+    });
 
-    /* ============================= Abstract / bibtex toggles ============================= */
-    document.querySelectorAll('[data-toggle]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var fold = document.getElementById(btn.getAttribute('data-toggle'));
-        var open = fold.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    /* folds */
+    document.querySelectorAll('[data-toggle]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var f=document.getElementById(b.getAttribute('data-toggle'));
+        var o=f.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');
       });
     });
 
-    /* ============================= Scroll reveal ============================= */
-    (function () {
-      var els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(function (el) { el.classList.add('in'); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.08 });
-      els.forEach(function (el) { io.observe(el); });
-    })();
-
-    /* ============================= 3D tilt on cards ============================= */
-    (function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (window.matchMedia('(hover: none)').matches) return;
-
-      function attachTilt(el, maxDeg, lift) {
-        el.addEventListener('mousemove', function (ev) {
-          var r = el.getBoundingClientRect();
-          var x = (ev.clientX - r.left) / r.width - 0.5;
-          var y = (ev.clientY - r.top) / r.height - 0.5;
-          el.style.transform =
-            'perspective(800px) rotateY(' + (x * maxDeg) + 'deg) rotateX(' + (-y * maxDeg) + 'deg)' +
-            (lift ? ' translateZ(' + lift + 'px)' : '');
-        });
-        el.addEventListener('mouseleave', function () {
-          el.style.transform = '';
-        });
-      }
-
-      document.querySelectorAll('.tilt').forEach(function (el) { attachTilt(el, 9, 6); });
-      var portrait = document.getElementById('portrait');
-      if (portrait) attachTilt(portrait, 12, 10);
-    })();
-
-    /* ============================= Three.js background ============================= */
-    (function () {
-      if (typeof THREE === 'undefined') return;
-      var canvas = document.getElementById('bg3d');
-      var renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-      } catch (e) { canvas.style.display = 'none'; return; }
-
-      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      var scene = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.z = 16;
-
-      /* --- particle field --- */
-      var COUNT = 650;
-      var positions = new Float32Array(COUNT * 3);
-      for (var i = 0; i < COUNT; i++) {
-        positions[i * 3]     = (Math.random() - 0.5) * 46;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 30;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 26 - 4;
-      }
-      var pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      var pMat = new THREE.PointsMaterial({ size: 0.07, transparent: true, opacity: 0.7, depthWrite: false });
-      var points = new THREE.Points(pGeo, pMat);
-      scene.add(points);
-
-      /* --- floating wireframe solids --- */
-      var wireMat1 = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.32 });
-      var wireMat2 = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.22 });
-      var shapes = [];
-      function addShape(geo, mat, x, y, z, s, spin) {
-        var m = new THREE.Mesh(geo, mat);
-        m.position.set(x, y, z);
-        m.scale.setScalar(s);
-        m.userData.spin = spin;
-        m.userData.baseY = y;
-        m.userData.phase = Math.random() * Math.PI * 2;
-        scene.add(m);
-        shapes.push(m);
-      }
-      addShape(new THREE.IcosahedronGeometry(1, 0), wireMat1,  -11,  4.5, -6, 2.4, 0.0016);
-      addShape(new THREE.TorusKnotGeometry(1, 0.3, 90, 12),  wireMat2, 11, -3.5, -8, 1.6, 0.0022);
-      addShape(new THREE.OctahedronGeometry(1, 0), wireMat2,  -8, -6, -10, 2.0, 0.0019);
-      addShape(new THREE.IcosahedronGeometry(1, 1), wireMat2,  9,  6, -12, 2.8, 0.0012);
-      addShape(new THREE.DodecahedronGeometry(1, 0), wireMat1, 0, -9, -14, 2.2, 0.0014);
-
-      /* --- theme colors --- */
-      function applyThemeColors() {
-        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        pMat.color.set(dark ? 0x7c94ff : 0x4f6df5);
-        pMat.opacity = dark ? 0.75 : 0.5;
-        wireMat1.color.set(dark ? 0x34d8e8 : 0x00b3c6);
-        wireMat1.opacity = dark ? 0.30 : 0.18;
-        wireMat2.color.set(dark ? 0x7c94ff : 0x4f6df5);
-        wireMat2.opacity = dark ? 0.20 : 0.13;
-      }
-      applyThemeColors();
-      window.__updateSceneTheme = applyThemeColors;
-
-      /* --- interaction --- */
-      var mouseX = 0, mouseY = 0, scrollY = 0;
-      document.addEventListener('mousemove', function (e) {
-        mouseX = (e.clientX / window.innerWidth - 0.5);
-        mouseY = (e.clientY / window.innerHeight - 0.5);
-      }, { passive: true });
-      window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });
-
-      window.addEventListener('resize', function () {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+    /* filters */
+    var fbtn=document.querySelectorAll('.filters button');
+    fbtn.forEach(function(b){b.addEventListener('click',function(){
+      fbtn.forEach(function(x){x.classList.toggle('on',x===b)});
+      var f=b.getAttribute('data-f');
+      document.querySelectorAll('.year-group').forEach(function(g){
+        var n=0;g.querySelectorAll('.pub').forEach(function(p){
+          var show=f==='all'||p.getAttribute('data-topic')===f;p.classList.toggle('hide',!show);if(show){n++;p.classList.add('in');}
+        });g.classList.toggle('empty',n===0);
       });
+    })});
 
-      var t = 0;
-      function render() {
-        t += 0.5;
-        points.rotation.y += 0.00045;
-        points.rotation.x = -scrollY * 0.00008;
-        shapes.forEach(function (m) {
-          m.rotation.x += m.userData.spin;
-          m.rotation.y += m.userData.spin * 1.35;
-          m.position.y = m.userData.baseY + Math.sin(t * 0.012 + m.userData.phase) * 0.6;
+    /* reveal */
+    var els=document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window && !reduced){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+      els.forEach(function(el){io.observe(el)});
+    } else els.forEach(function(el){el.classList.add('in')});
+
+    /* nav active + progress */
+    var links=[].slice.call(document.querySelectorAll('nav a.nl'));
+    var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+    var prog=document.getElementById('progress');
+    function onScroll(){
+      var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+      prog.style.width=(h>0?y/h*100:0)+'%';
+      var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+      links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    }
+    addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+    /* 3D tilt + spotlight */
+    if(!reduced && matchMedia('(hover: hover)').matches){
+      function tilt(el,deg,lift){
+        el.addEventListener('mousemove',function(e){
+          var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+          el.style.transform='perspective(1100px) rotateY('+((x-.5)*deg)+'deg) rotateX('+(-(y-.5)*deg)+'deg) translateZ('+lift+'px)';
+          el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');
         });
-        camera.position.x += (mouseX * 2.2 - camera.position.x) * 0.04;
-        camera.position.y += (-mouseY * 1.6 + scrollY * -0.0012 - camera.position.y) * 0.04;
-        camera.lookAt(0, 0, -4);
-        renderer.render(scene, camera);
+        el.addEventListener('mouseleave',function(){el.style.transform=''});
       }
+      document.querySelectorAll('.feat-inner').forEach(function(el){tilt(el,5,0)});
+      document.querySelectorAll('.exp-in').forEach(function(el){tilt(el,10,4)});
+      document.querySelectorAll('.pub-thumb').forEach(function(el){tilt(el,14,10)});
+      var pw=document.querySelector('.portrait-wrap'),pt=document.getElementById('portrait');
+      pw.addEventListener('mousemove',function(e){var r=pw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        pt.style.transform='rotateY('+x*16+'deg) rotateX('+(-y*16)+'deg)';});
+      pw.addEventListener('mouseleave',function(){pt.style.transform=''});
+    }
+  })();
 
-      if (reduced) {
-        render();  /* single static frame */
-      } else {
-        renderer.setAnimationLoop(render);
-      }
-    })();
+  /* ============================== Three.js scene ==============================
+     An iridescent, slowly morphing "masked token" field: a glossy blob in the hero, rounded token cubes
+     orbiting it that flip from grey (masked) to colour (revealed), and soft pastel solids drifting
+     behind the page with parallax as you scroll. */
+  (function(){
+    if(typeof THREE==='undefined')return;
+    var canvas=document.getElementById('scene'),renderer;
+    try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true,powerPreference:'low-power'});}catch(e){canvas.style.display='none';return;}
+    var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W=innerWidth,H=innerHeight,mobile=W<980;
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));renderer.setSize(W,H,false);
+    var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(40,W/H,.1,200);camera.position.set(0,0,22);
+
+    scene.add(new THREE.HemisphereLight(0xffffff,0xb9b3ff,1.0));
+    var key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(6,10,12);scene.add(key);
+    var rim=new THREE.DirectionalLight(0x7fd8ff,.9);rim.position.set(-10,-4,6);scene.add(rim);
+
+    var world=new THREE.Group();scene.add(world);
+    var hero=new THREE.Group();scene.add(hero);
+
+    /* --- iridescent blob (simplex-noise displaced sphere) --- */
+    var noise='vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}'+
+      'float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);'+
+      'vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);'+
+      'vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);'+
+      'vec4 nm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nm.x;p1*=nm.y;p2*=nm.z;p3*=nm.w;vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}';
+    var blobU={uT:{value:0},uDark:{value:0},uHover:{value:0}};
+    var blobMat=new THREE.ShaderMaterial({uniforms:blobU,transparent:true,
+      vertexShader:noise+'uniform float uT;uniform float uHover;varying vec3 vN;varying vec3 vV;varying float vD;'+
+        'float disp(vec3 p){return snoise(p*1.1+vec3(uT*.18,uT*.12,0.))*.32+snoise(p*2.6-vec3(0.,uT*.25,uT*.1))*.08*(1.+uHover);}'+
+        'void main(){vec3 p=position;vec3 n=normalize(normal);float d=disp(n);vec3 pos=p+n*d;'+
+        'vec3 t=normalize(cross(n,vec3(0.,1.,.01)));vec3 b=normalize(cross(n,t));float e=.02;'+
+        'vec3 pa=normalize(p+t*e);vec3 pb=normalize(p+b*e);vec3 qa=pa*length(p)+pa*disp(pa);vec3 qb=pb*length(p)+pb*disp(pb);'+
+        'vN=normalize(normalMatrix*normalize(cross(qa-pos,qb-pos)));vD=d;vec4 mv=modelViewMatrix*vec4(pos,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+      fragmentShader:'uniform float uT;uniform float uDark;varying vec3 vN;varying vec3 vV;varying float vD;'+
+        'vec3 pal(float t){return .55+.45*cos(6.2831*(vec3(.95,1.,1.)*t+vec3(.62,.80,.98)));}'+
+        'void main(){vec3 n=normalize(vN);float f=pow(1.-max(dot(n,vV),0.),2.2);'+
+        'float t=dot(n,vec3(.3,.6,.2))*.55+vD*1.2+uT*.03+f*.5;vec3 c=pal(t);'+
+        'vec3 L=normalize(vec3(.5,.8,.6));float diff=max(dot(n,L),0.);float spec=pow(max(dot(reflect(-L,n),vV),0.),40.);'+
+        'vec3 base=mix(vec3(1.),c,.78);vec3 col=base*(.62+.45*diff)+spec*.7+f*mix(vec3(.75,.7,1.),vec3(.5,.6,1.),uDark)*.55;'+
+        'col=mix(col,col*.78+c*.25,uDark);gl_FragColor=vec4(col,.97);}'});
+    var blob=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,mobile?40:72),blobMat);hero.add(blob);
+
+    /* --- orbiting token cubes: masked (grey) -> revealed (colour) --- */
+    function rbox(s,r){var g=new THREE.BoxGeometry(s,s,s,4,4,4),p=g.attributes.position,v=new THREE.Vector3(),h=s/2-r;
+      for(var i=0;i<p.count;i++){v.fromBufferAttribute(p,i);var c=new THREE.Vector3(Math.max(-h,Math.min(h,v.x)),Math.max(-h,Math.min(h,v.y)),Math.max(-h,Math.min(h,v.z)));
+        v.sub(c).normalize().multiplyScalar(r).add(c);p.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();return g;}
+    var cubeG=rbox(.4,.11);
+    var COLS=[0x6d4cff,0x00b4d8,0xff5d8f,0xf2a516,0x14b37d,0x3d7bff];
+    var tokens=[],NT=mobile?12:18;
+    for(var i=0;i<NT;i++){
+      var m=new THREE.MeshStandardMaterial({color:0xd9dbea,roughness:.35,metalness:.05});
+      var c=new THREE.Mesh(cubeG,m);
+      var ring=i%3,ang=i/NT*Math.PI*2+ring*.4,rad=3.3+ring*.5;
+      c.userData={ang:ang,rad:rad,tilt:[.35,-.5,.15][ring],sp:(.16-ring*.035)*(ring===1?-1:1),col:new THREE.Color(COLS[i%COLS.length]),
+        grey:new THREE.Color(0xd9dbea),rev:0,target:Math.random()<.4?1:0,ph:Math.random()*6.28,s:.75+Math.random()*.5};
+      c.scale.setScalar(c.userData.s);hero.add(c);tokens.push(c);
+    }
+    /* thin orbit rings */
+    var ringMat=new THREE.MeshBasicMaterial({color:0x6d4cff,transparent:true,opacity:.14});
+    [[3.3,.35],[3.8,-.5],[4.3,.15]].forEach(function(r){var t=new THREE.Mesh(new THREE.TorusGeometry(r[0],.012,6,180),ringMat);t.rotation.x=Math.PI/2+r[1];hero.add(t);});
+
+    /* --- floating pastel solids that fill the page --- */
+    var bgShapes=[],geos=[new THREE.TorusGeometry(1,.38,28,90),new THREE.IcosahedronGeometry(1,0),new THREE.OctahedronGeometry(1,0),
+      new THREE.TorusKnotGeometry(.8,.26,120,18),new THREE.SphereGeometry(1,40,30),new THREE.ConeGeometry(.9,1.6,40),new THREE.DodecahedronGeometry(1,0)];
+    var PAST=[0xb7a6ff,0x8fe3f5,0xffb3c9,0xffd98a,0x9eeccd,0xa9c4ff,0xd7b8ff];
+    var NB=mobile?9:16;
+    for(var j=0;j<NB;j++){
+      var mat=new THREE.MeshStandardMaterial({color:PAST[j%PAST.length],roughness:.28,metalness:.08,flatShading:j%3===1,transparent:true,opacity:.92});
+      var s=new THREE.Mesh(geos[j%geos.length],mat);
+      var side=j%2?1:-1;
+      s.userData={x:side*(mobile?6.5:12.5+Math.random()*4),y:-8-j*(mobile?11:7.2)+Math.random()*3,z:-4-Math.random()*8,
+        rx:Math.random()*.004+.002,ry:Math.random()*.005+.002,ph:Math.random()*6.28,sc:(mobile?.6:1)*(1+Math.random()*1.2)};
+      s.position.set(s.userData.x,s.userData.y,s.userData.z);s.scale.setScalar(s.userData.sc);world.add(s);bgShapes.push(s);
+    }
+
+    /* --- particles --- */
+    var NP=mobile?250:520,pp=new Float32Array(NP*3);
+    for(var k=0;k<NP;k++){pp[k*3]=(Math.random()-.5)*44;pp[k*3+1]=8-Math.random()*130;pp[k*3+2]=-Math.random()*22-2;}
+    var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+    var pmat=new THREE.PointsMaterial({color:0x6d4cff,size:.07,transparent:true,opacity:.45,depthWrite:false});
+    var pts=new THREE.Points(pg,pmat);world.add(pts);
+
+    function theme(){var d=document.documentElement.getAttribute('data-theme')==='dark';blobU.uDark.value=d?1:0;
+      pmat.color.set(d?0xb3a6ff:0x6d4cff);pmat.opacity=d?.6:.4;ringMat.color.set(d?0x9a82ff:0x6d4cff);ringMat.opacity=d?.25:.14;
+      bgShapes.forEach(function(s){s.material.opacity=d?.55:.9;});
+      tokens.forEach(function(t){t.userData.grey.set(d?0x3a3f63:0xd9dbea);});}
+    theme();window.__sceneTheme=theme;
+
+    function layout(){W=innerWidth;H=innerHeight;mobile=W<980;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H,false);
+      anchor();}
+    /* keep the blob centred behind the portrait: project the portrait's screen box into the z=HZ plane */
+    var HZ=-2,pEl=document.querySelector('.portrait-wrap');
+    function anchor(){var r=pEl.getBoundingClientRect(),dist=camera.position.z-HZ,vh=2*dist*Math.tan(camera.fov*Math.PI/360),u=vh/H;
+      hero.position.set((r.left+r.width/2-W/2)*u+camera.position.x*0,-(r.top+r.height/2-H/2)*u,HZ);
+      hero.scale.setScalar(Math.max(.2,r.width*.62*u/2.6));}
+    layout();addEventListener('resize',layout);
+
+    var mx=0,my=0,sy=scrollY;
+    addEventListener('pointermove',function(e){mx=e.clientX/W-.5;my=e.clientY/H-.5;},{passive:true});
+    addEventListener('scroll',function(){sy=scrollY;},{passive:true});
+
+    /* hide the hero blob behind the portrait on desktop? No: the portrait sits in the right column, so put the blob
+       behind and slightly offset; it peeks around the portrait and the token ring orbits it. */
+    var t0=performance.now(),last=t0,flipT=0,smy=sy;
+    function frame(now){
+      var dt=Math.min(.05,(now-last)/1000);last=now;var t=(now-t0)/1000;
+      smy+=(sy-smy)*.08;
+      blobU.uT.value=t;
+      anchor();hero.visible=hero.position.y<30;
+      hero.rotation.y+=dt*.12;hero.rotation.x=.25+Math.sin(t*.3)*.08+my*.25;
+      blob.rotation.y=-t*.05;
+
+      flipT+=dt;if(flipT>.55){flipT=0;var tk=tokens[(Math.random()*tokens.length)|0];tk.userData.target=1-tk.userData.target;}
+      tokens.forEach(function(c){var u=c.userData;u.ang+=dt*u.sp;
+        var x=Math.cos(u.ang)*u.rad,z=Math.sin(u.ang)*u.rad,y=Math.sin(u.ang*2+u.ph)*.35;
+        c.position.set(x,y*Math.cos(u.tilt)+z*Math.sin(u.tilt),z*Math.cos(u.tilt)-y*Math.sin(u.tilt));
+        u.rev+=(u.target-u.rev)*Math.min(1,dt*4);
+        c.material.color.copy(u.grey).lerp(u.col,u.rev);c.material.emissive.copy(u.col).multiplyScalar(u.rev*.18);
+        c.rotation.x+=dt*.6;c.rotation.y+=dt*.8;c.scale.setScalar(u.s*(1+u.rev*.18));});
+
+      bgShapes.forEach(function(s){var u=s.userData;s.rotation.x+=u.rx;s.rotation.y+=u.ry;s.position.y=u.y+Math.sin(t*.5+u.ph)*.5;});
+      world.position.y=smy*.0135;                          /* parallax: page scroll moves the world up */
+      pts.rotation.y=Math.sin(t*.05)*.1;
+      camera.position.x+=(mx*1.2-camera.position.x)*.04;camera.position.y+=(-my*.8-camera.position.y)*.04;camera.lookAt(camera.position.x*.85,camera.position.y*.85,-4);
+      renderer.render(scene,camera);
+      if(!reduced)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden){last=performance.now();}});
+  })();
   </script>
 </body>
 </html>
