@@ -282,6 +282,7 @@
     [data-accent="goldimask"]{--tg:linear-gradient(115deg,#f2a516,#ff7a45);--tgs:rgba(242,165,22,.9);--fa:rgba(242,165,22,.16);--fb:rgba(255,93,143,.10)}
     [data-accent="axon"]{--tg:linear-gradient(115deg,#6d4cff,#a855f7);--tgs:var(--glow);--fa:var(--tint2);--fb:rgba(242,165,22,.10)}
     [data-accent="symdrift"]{--tg:linear-gradient(115deg,#0fb38a,#00a6d6);--tgs:rgba(0,166,214,.9);--fa:rgba(20,179,125,.14);--fb:rgba(0,166,214,.12)}
+    [data-accent="spuraudio"]{--tg:linear-gradient(115deg,#ff5d8f,#6d4cff);--tgs:rgba(255,93,143,.9);--fa:rgba(255,93,143,.14);--fb:rgba(109,76,255,.10)}
 
     .vb{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink2);background:var(--glass)}
     .vb.neurips{color:#fff;border-color:transparent;background:linear-gradient(115deg,#3d5afe,#6d4cff)}
@@ -574,6 +575,24 @@
   author={Darouich, Samir and Tong, Vinh and Pastor-Pérez, Lluís and Bien, Tanja and Mualem, Loay and Niepert, Mathias},
   journal={arXiv preprint arXiv:2605.06140},
   year={2026}
+}</pre></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="feat reveal" style="--d:0.24s" data-accent="spuraudio">
+          <div class="feat-inner tilt">
+            <div class="feat-fig"><img src="images/thumbs/spuraudio_feat.webp" alt="SpurAudio overview figure" loading="lazy"></div>
+            <div class="feat-body">
+              <div class="feat-top"><span class="feat-tag">SpurAudio</span><span class="vb conf">AAAI 2027</span></div>
+              <h3>SpurAudio: A Benchmark for Studying Shortcut Learning in Few-Shot Audio Classification</h3>
+              <p class="blurb">Do few-shot audio classifiers learn the sound, or the background it was recorded in? SpurAudio separates foreground events from background environments to control their correlation, and shows that many state-of-the-art few-shot methods degrade sharply once that shortcut is broken.</p>
+              <p class="authors">Giries Abu Ayoub, Morad Tukan, <span class="me">Loay Mualem</span></p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2605.13672" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="spuraudio_feat_abs" aria-expanded="false">abstract</button><button class="chip" data-toggle="spuraudio_feat_bib" aria-expanded="false">bibtex</button></div>
+              <div class="fold" id="spuraudio_feat_abs"><div><p class="abs">Few-shot classification (FSC) is widely used for learning from limited labeled data, yet most evaluations implicitly assume that target concepts are independent of contextual cues. In real-world settings, however, examples often appear within rich contexts, allowing models to exploit spurious correlations between foreground content and background signals. While such effects have been studied in few-shot image classification, their role in few-shot audio classification remains largely unexplored, and existing audio benchmarks offer limited control over contextual structure. We introduce <b>SpurAudio</b>, a benchmark that leverages the natural separability of foreground events and background environments in audio to enable controlled, multi-level evaluation of contextual shifts across support and query sets. Using this benchmark, we show that many state-of-the-art few-shot methods suffer severe performance degradation when background correlations are disrupted, despite achieving similar accuracy under standard evaluation protocols. Moreover, methods that appear comparable under conventional benchmarks can exhibit markedly different sensitivity to spurious correlations, as few-shot performance is shaped by how well feature representations align with classifier heads, revealing systematic algorithmic strengths and vulnerabilities. These findings provide new insight into the behavior of few-shot methods in audio and highlight the need for benchmarks that explicitly probe context dependence when evaluating FSC models.</p></div></div><div class="fold" id="spuraudio_feat_bib"><div><pre>@inproceedings{abuayoub2027spuraudio,
+  title={SpurAudio: A Benchmark for Studying Shortcut Learning in Few-Shot Audio Classification},
+  author={Abu Ayoub, Giries and Tukan, Morad and Mualem, Loay},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027}
 }</pre></div></div>
             </div>
           </div>
@@ -967,7 +986,7 @@
     /* folds */
     document.querySelectorAll('[data-toggle]').forEach(function(b){
       b.addEventListener('click',function(){
-        var f=document.getElementById(b.getAttribute('data-toggle'));
+        var id=b.getAttribute('data-toggle'),c=b.closest('article');var f=(c&&c.querySelector('[id="'+id+'"]'))||document.getElementById(id);
         var o=f.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');
       });
     });
