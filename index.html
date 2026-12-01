@@ -248,7 +248,7 @@
     @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
     /* ============================== news ============================== */
-    .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+    .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
     .news-item{position:relative;padding:22px 22px 20px;border-radius:22px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow-s);
       backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:transform .35s,box-shadow .35s}
     .news-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
@@ -478,7 +478,13 @@
         <div class="eyebrow reveal">News</div>
         <h2 class="h2 reveal">What's <em>new</em></h2>
         <div class="news">
-          <div class="news-item reveal" style="--d:0s;--c:linear-gradient(90deg,#6d4cff,#00b4d8)">
+          <div class="news-item reveal" style="--d:0s;--c:linear-gradient(90deg,#ff5d8f,#6d4cff)">
+            <div class="when">Dec 2026 · AAAI</div>
+            <div class="what">SpurAudio accepted at AAAI 2027</div>
+            <p>A benchmark for shortcut learning in few-shot audio classification.</p>
+            <div class="big">A</div>
+          </div>
+          <div class="news-item reveal" style="--d:.03s;--c:linear-gradient(90deg,#6d4cff,#00b4d8)">
             <div class="when">Dec 2026 · Sydney</div>
             <div class="what">Attending NeurIPS 2026</div>
             <p>I'll be in Sydney for NeurIPS. GoldiMask is at the DiffuLM workshop. Come say hi!</p>
@@ -635,6 +641,16 @@
 }</pre></div></div>
             </div>
           </article>
+          <article class="pub reveal" data-topic="data">
+            <div class="pub-thumb tilt"><img src="images/thumbs/illustration_iid_vs_ood.webp" alt="" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-top"><span class="vb conf">AAAI 2027</span></div>
+              <h4>SpurAudio: A Benchmark for Studying Shortcut Learning in Few-Shot Audio Classification</h4>
+              <p class="authors">Giries Abu Ayoub, Morad Tukan, <span class="me">Loay Mualem</span></p>
+              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2605.13672" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="spuraudio_abs" aria-expanded="false">abstract</button></div>
+              <div class="fold" id="spuraudio_abs"><div><p class="abs">Few-shot classification (FSC) is widely used for learning from limited labeled data, yet most evaluations implicitly assume that target concepts are independent of contextual cues. In real-world settings, however, examples often appear within rich contexts, allowing models to exploit spurious correlations between foreground content and background signals. While such effects have been studied in few-shot image classification, their role in few-shot audio classification remains largely unexplored, and existing audio benchmarks offer limited control over contextual structure. We introduce <b>SpurAudio</b>, a benchmark that leverages the natural separability of foreground events and background environments in audio to enable controlled, multi-level evaluation of contextual shifts across support and query sets. Using this benchmark, we show that many state-of-the-art few-shot methods suffer severe performance degradation when background correlations are disrupted, despite achieving similar accuracy under standard evaluation protocols. Moreover, methods that appear comparable under conventional benchmarks can exhibit markedly different sensitivity to spurious correlations, as few-shot performance is shaped by how well feature representations align with classifier heads, revealing systematic algorithmic strengths and vulnerabilities. These findings provide new insight into the behavior of few-shot methods in audio and highlight the need for benchmarks that explicitly probe context dependence when evaluating FSC models.</p></div></div>
+            </div>
+          </article>
           <article class="pub reveal" data-topic="gen">
             <div class="pub-thumb tilt"><img src="images/thumbs/physbias.webp" alt="" loading="lazy"></div>
             <div class="pub-body">
@@ -673,16 +689,6 @@
               <p class="authors"><span class="me">Loay Mualem</span>, Vinh Tong, Samir Darouich, Mathias Niepert</p>
               <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2606.23898" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="aria_abs" aria-expanded="false">abstract</button></div>
               <div class="fold" id="aria_abs"><div><p class="abs">Conditional diffusion distillation seeks to transfer a large teacher model to a smaller student while preserving alignment with conditioning inputs, but generalization is often difficult when the conditioning space is broad and training data is limited. In practice, only a restricted synthetic dataset is typically available while possible conditions (such as text prompts) are much larger, which makes uniform training inefficient. ARIA studies this challenge under realistic training budgets and evaluates performance across multiple student architectures. Experiments show consistent FID improvements, including up to 10% relative gains in unseen regimes and up to 40% faster convergence.</p></div></div>
-            </div>
-          </article>
-          <article class="pub reveal" data-topic="data">
-            <div class="pub-thumb tilt"><img src="images/thumbs/illustration_iid_vs_ood.webp" alt="" loading="lazy"></div>
-            <div class="pub-body">
-              <div class="pub-top"><span class="vb pre">Under review</span></div>
-              <h4>SpurAudio: A Benchmark for Studying Shortcut Learning in Few-Shot Audio Classification</h4>
-              <p class="authors">Giries Abu Ayoub, Morad Tukan, <span class="me">Loay Mualem</span></p>
-              <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2605.13672" target="_blank" rel="noopener">paper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="chip" data-toggle="spuraudio_abs" aria-expanded="false">abstract</button></div>
-              <div class="fold" id="spuraudio_abs"><div><p class="abs">Few-shot classification (FSC) is widely used for learning from limited labeled data, yet most evaluations implicitly assume that target concepts are independent of contextual cues. In real-world settings, however, examples often appear within rich contexts, allowing models to exploit spurious correlations between foreground content and background signals. While such effects have been studied in few-shot image classification, their role in few-shot audio classification remains largely unexplored, and existing audio benchmarks offer limited control over contextual structure. We introduce <b>SpurAudio</b>, a benchmark that leverages the natural separability of foreground events and background environments in audio to enable controlled, multi-level evaluation of contextual shifts across support and query sets. Using this benchmark, we show that many state-of-the-art few-shot methods suffer severe performance degradation when background correlations are disrupted, despite achieving similar accuracy under standard evaluation protocols. Moreover, methods that appear comparable under conventional benchmarks can exhibit markedly different sensitivity to spurious correlations, as few-shot performance is shaped by how well feature representations align with classifier heads, revealing systematic algorithmic strengths and vulnerabilities. These findings provide new insight into the behavior of few-shot methods in audio and highlight the need for benchmarks that explicitly probe context dependence when evaluating FSC models.</p></div></div>
             </div>
           </article>
         </div></div>
